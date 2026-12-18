@@ -36,3 +36,21 @@ window.MATERIALS = [
   { year: "Third Year Part 2", subject: "Pediatrics", category: "Papers", title: "Pediatrics Paper (2019 Batch)", url: "https://यहाँ_लिंक_पेस्ट_करें" },
 ];
 
+window.MATERIALS = [
+  {
+    course: "MBBS",
+    year: "Third Year Part 2",
+    subject: "Pediatrics",
+    category: "Papers",
+    title: "Pediatrics Paper (2019 Batch)",
+    url: "https://nikhilyadav6375217982-lab.github.io/MBBS/pediatrics-2019.pdf"
+  },
+  {
+    course: "MBBS",
+    year: "Third Year Part 2",
+    subject: "Medicine",
+    category: "Books",
+    title: "Clinical Methods (Chugh)",
+    url: "https://nikhilyadav6375217982-lab.github.io/MBBS/Clinical_methods_chugh_260330_162310.pdf"
+  }
+];
