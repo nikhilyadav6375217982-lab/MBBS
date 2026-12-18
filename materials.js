@@ -21,8 +21,8 @@
 
 window.MATERIALS = [
   // Medicine (Paper I & II)
-  { year: "Third Year Part 2", subject: "Medicine", category: "Papers", title: "Medicine Paper I (2019 Batch)", url: "https://यहाँ_लिंक_पेस्ट_करें" },
-  { year: "Third Year Part 2", subject: "Medicine", category: "Papers", title: "Medicine Paper II (2019 Batch)", url: "https://यहाँ_लिंक_पेस्ट_करें" },
+  { year: "Third Year Part 2", subject: "Medicine", category: "Papers", title: "Medicine Paper I (2019 Batch)", url: "https://nikhilyadav6375217982-lab.github.io/MBBS/Medicine-1.pdf" },
+  { year: "Third Year Part 2", subject: "Medicine", category: "Papers", title: "Medicine Paper II (2019 Batch)", url: "https://nikhilyadav6375217982-lab.github.io/MBBS/Medicine-2.pdf" },
 
   // Surgery (Paper I & II)
   { year: "Third Year Part 2", subject: "Surgery", category: "Papers", title: "Surgery Paper I (2019 Batch)", url: "https://यहाँ_लिंक_पेस्ट_करें" },
