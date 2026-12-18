@@ -32,11 +32,6 @@ window.MATERIALS = [
   { year: "Third Year Part 2", subject: "OBG", category: "Papers", title: "Obs & Gynae Paper I (2019 Batch)", url: "https://यहाँ_लिंक_पेस्ट_करें" },
   { year: "Third Year Part 2", subject: "OBG", category: "Papers", title: "Obs & Gynae Paper II (2019 Batch)", url: "https://यहाँ_लिंक_पेस्ट_करें" },
 
-  // Pediatrics (Paper)
-  { year: "Third Year Part 2", subject: "Pediatrics", category: "Papers", title: "Pediatrics Paper (2019 Batch)", url: "https://यहाँ_लिंक_पेस्ट_करें" },
-];
-
-window.MATERIALS = [
   {
     course: "MBBS",
     year: "Third Year Part 2",
