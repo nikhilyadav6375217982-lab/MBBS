@@ -13,7 +13,26 @@
    url      : https:// se shuru hone wala link (Drive / YouTube / apni file)
    Har line ke aakhir me comma (,) zaroor lagayein.
    ============================================================ */
+/* ============================================================
+   MBBS 2019 BATCH — FINAL YEAR (Third Year Part 2) PAPERS
+   Medicine, Surgery, OBG & Pediatrics: Paper I & Paper II
+   सिर्फ url:"..." के अंदर अपना Google Drive लिंक पेस्ट करें।
+   ============================================================ */
+
 window.MATERIALS = [
-  { year:"First Year", subject:"Anatomy", category:"Notes",
-    title:"Sample note - isse delete karke apna material jodein", url:"https://example.com" },
+  // Medicine (Paper I & II)
+  { year: "Third Year Part 2", subject: "Medicine", category: "Papers", title: "Medicine Paper I (2019 Batch)", url: "https://यहाँ_लिंक_पेस्ट_करें" },
+  { year: "Third Year Part 2", subject: "Medicine", category: "Papers", title: "Medicine Paper II (2019 Batch)", url: "https://यहाँ_लिंक_पेस्ट_करें" },
+
+  // Surgery (Paper I & II)
+  { year: "Third Year Part 2", subject: "Surgery", category: "Papers", title: "Surgery Paper I (2019 Batch)", url: "https://यहाँ_लिंक_पेस्ट_करें" },
+  { year: "Third Year Part 2", subject: "Surgery", category: "Papers", title: "Surgery Paper II (2019 Batch)", url: "https://यहाँ_लिंक_पेस्ट_करें" },
+
+  // OBG / Obs & Gynae (Paper I & II)
+  { year: "Third Year Part 2", subject: "OBG", category: "Papers", title: "Obs & Gynae Paper I (2019 Batch)", url: "https://यहाँ_लिंक_पेस्ट_करें" },
+  { year: "Third Year Part 2", subject: "OBG", category: "Papers", title: "Obs & Gynae Paper II (2019 Batch)", url: "https://यहाँ_लिंक_पेस्ट_करें" },
+
+  // Pediatrics (Paper)
+  { year: "Third Year Part 2", subject: "Pediatrics", category: "Papers", title: "Pediatrics Paper (2019 Batch)", url: "https://यहाँ_लिंक_पेस्ट_करें" },
 ];
+
