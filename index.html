@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBBS Study Hub</title>
+<meta name="description" content="MBBS papers, videos, books and notes in one place.">
+<style>
+:root{--bg:#f6f9f9;--card:#fff;--text:#14262b;--muted:#5d7278;--accent:#0f766e;--accent-t:#fff;--line:#d9e4e6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a1c;--card:#172427;--text:#e6f0f1;--muted:#8fa6ab;--accent:#2dd4bf;--accent-t:#06231f;--line:#27383c;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:4px 0 2px}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+.row{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 14px;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer}
+.chip.on{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.tabs .chip{text-align:center;padding:10px 4px;border-radius:12px}
+input{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;display:flex;align-items:center;gap:12px}
+.ic{font-size:1.5rem}
+.t{flex:1;min-width:0}
+.t b{display:block;overflow-wrap:anywhere}
+.t small{color:var(--muted)}
+.btn{border-radius:10px;padding:9px 14px;background:var(--accent);color:var(--accent-t);text-decoration:none;font-size:.9rem;white-space:nowrap}
+.empty{color:var(--muted);text-align:center;padding:28px 8px}
+</style>
+</head>
+<body>
+<main>
+  <h1>🩺 MBBS Study Hub</h1>
+  <p class="sub">Papers, videos, books aur notes — ek hi jagah</p>
+  <div class="row" id="years"></div>
+  <div class="row" id="subjects"></div>
+  <div class="tabs" id="cats"></div>
+  <input type="text" id="q" placeholder="Search karein…" aria-label="Search">
+  <div id="list"></div>
+</main>
+<script>
+/* ============================================================
+   NAYA MATERIAL KAISE JODEIN
+   Neeche MATERIALS list me ek nayi line jodein, is format me:
+
+   { year:"First Year", subject:"Anatomy", category:"Papers",
+     title:"Anatomy Paper 2023", url:"https://..." },
+
+   - year: "First Year", "Second Year", "Third Year Part 1", "Third Year Part 2"
+   - category: "Papers", "Videos", "Books" ya "Notes"
+   - subject: neeche YEARS me likha naam hi use karein
+   - url: https:// se shuru hone wala link (Google Drive / YouTube)
+   Har line ke aakhir me comma (,) zaroor lagayein.
+   ============================================================ */
+const MATERIALS = [
+  { year:"First Year", subject:"Anatomy", category:"Notes",
+    title:"Sample note - isse delete karke apna material jodein", url:"https://example.com" },
+];
+
+const YEARS={
+ "First Year":["Anatomy","Physiology","Biochemistry"],
+ "Second Year":["Pathology","Pharmacology","Microbiology","Forensic Medicine"],
+ "Third Year Part 1":["Community Medicine","ENT","Ophthalmology"],
+ "Third Year Part 2":["Medicine","Surgery","OBG","Pediatrics","Orthopaedics"]};
+const CATS=[["Papers","📄"],["Videos","🎬"],["Books","📚"],["Notes","📝"]];
+const IC=Object.fromEntries(CATS);
+let year=Object.keys(YEARS)[0],subj="All",cat="Papers",q="";
+const $=id=>document.getElementById(id);
+function h(tag,props,...kids){const e=document.createElement(tag);
+ for(const k in props||{}){if(k==="class")e.className=props[k];else if(k.startsWith("on"))e.addEventListener(k.slice(2),props[k]);else e.setAttribute(k,props[k]);}
+ kids.flat().forEach(c=>e.append(c));return e;}
+const chip=(l,on,fn)=>h("button",{class:"chip"+(on?" on":""),onclick:fn},l);
+
+function render(){
+ $("years").replaceChildren(...Object.keys(YEARS).map(y=>chip(y,y===year,()=>{year=y;subj="All";render();})));
+ $("subjects").replaceChildren(...["All",...YEARS[year]].map(s=>chip(s,s===subj,()=>{subj=s;render();})));
+ $("cats").replaceChildren(...CATS.map(([c,i])=>chip(i+" "+c,c===cat,()=>{cat=c;render();})));
+ const s=q.trim().toLowerCase();
+ const items=MATERIALS.filter(m=>m.year===year&&m.category===cat&&(subj==="All"||m.subject===subj)&&(!s||(m.title+" "+m.subject).toLowerCase().includes(s)));
+ $("list").replaceChildren(...(items.length?items.map(m=>{
+  const ok=String(m.url||"").startsWith("https://");
+  return h("div",{class:"card"},h("span",{class:"ic"},IC[m.category]||"📄"),
+   h("div",{class:"t"},h("b",{},m.title||"Untitled"),h("small",{},m.subject||"")),
+   ok?h("a",{class:"btn",href:m.url,target:"_blank",rel:"noopener noreferrer"},"Open"):"");
+ }):[h("div",{class:"empty"},"Abhi yahan kuch nahi hai. Jald hi aayega.")]));
+}
+$("q").addEventListener("input",e=>{q=e.target.value;render();});
+render();
+</script>
+</body>
+</html>
