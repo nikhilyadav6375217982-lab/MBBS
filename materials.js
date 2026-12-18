@@ -38,7 +38,7 @@ window.MATERIALS = [
     subject: "Pediatrics",
     category: "Papers",
     title: "Pediatrics Paper (2019 Batch)",
-    url: "https://nikhilyadav6375217982-lab.github.io/MBBS/pediatrics-2019.pdf"
+    url: "https://nikhilyadav6375217982-lab.github.io/MBBS/Pediatrics-2019.pdf"
   },
   {
     course: "MBBS",
