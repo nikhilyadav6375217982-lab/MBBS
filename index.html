@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MBBS Study Hub — Papers, Videos, Books & Notes</title>
-<meta name="description" content="MBBS papers, videos, books and notes organized by year and subject.">
+<title>MedEdu Study Hub — MBBS, Dental (BDS) & BSc Nursing</title>
+<meta name="description" content="Multi-course medical study hub for MBBS, Dental (BDS), and BSc Nursing — papers, videos, books and notes organized by course, year and subject.">
 
 <!-- Modern Google Fonts: Plus Jakarta Sans & Inter -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,6 +35,8 @@
   --shadow-sm: 0 2px 10px rgba(15, 38, 60, 0.05);
   --shadow-md: 0 10px 30px rgba(15, 38, 60, 0.09);
   --shadow-glow: 0 14px 34px rgba(13, 148, 136, 0.24);
+  --shadow-indigo: 0 14px 34px rgba(79, 70, 229, 0.26);
+  --shadow-violet: 0 14px 34px rgba(147, 51, 234, 0.26);
   --shadow-rose: 0 14px 32px rgba(225, 29, 106, 0.26);
   --radius-xl: 24px;
   --radius-lg: 20px;
@@ -62,6 +65,8 @@
   --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
   --shadow-glow: 0 14px 36px rgba(45, 212, 191, 0.18);
+  --shadow-indigo: 0 14px 36px rgba(99, 102, 241, 0.24);
+  --shadow-violet: 0 14px 36px rgba(192, 132, 252, 0.22);
   --shadow-rose: 0 14px 36px rgba(225, 29, 106, 0.28);
   --cat-papers-bg: rgba(99, 102, 241, 0.16); --cat-papers-fg: #a5b4fc; --cat-papers-bar: #818cf8;
   --cat-videos-bg: rgba(244, 63, 94, 0.16);  --cat-videos-fg: #fda4af; --cat-videos-bar: #fb7185;
@@ -110,7 +115,7 @@ h1, h2, h3, .font-display {
 }
 
 .topbar-inner {
-  max-width: 980px;
+  max-width: 1040px;
   margin: 0 auto;
   padding: 12px 18px;
   display: flex;
@@ -229,7 +234,7 @@ h1, h2, h3, .font-display {
    MAIN CONTAINER & HERO CARD
    ============================================================ */
 main {
-  max-width: 980px;
+  max-width: 1040px;
   margin: 0 auto;
   padding: 20px 18px 64px;
 }
@@ -279,7 +284,7 @@ main {
   animation-delay: -4s;
 }
 
-.hero-content { position: relative; z-index: 2; max-width: 620px; }
+.hero-content { position: relative; z-index: 2; max-width: 660px; }
 .hero-badge {
   display: inline-flex;
   align-items: center;
@@ -306,7 +311,7 @@ main {
   margin: 0;
   font-size: 0.94rem;
   color: rgba(255, 255, 255, 0.88);
-  max-width: 520px;
+  max-width: 560px;
 }
 
 /* ============================================================
@@ -357,6 +362,12 @@ main {
 @media (min-width: 580px) {
   .grid { grid-template-columns: 1fr 1fr; }
 }
+.grid-courses {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 720px) {
+  .grid-courses { grid-template-columns: repeat(3, 1fr); }
+}
 .grid-subjects {
   grid-template-columns: 1fr;
 }
@@ -368,7 +379,121 @@ main {
 }
 
 /* ============================================================
-   STEP 1: YEAR CARDS
+   STEP 1: COURSE CARDS
+   ============================================================ */
+.course-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 168px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  font: inherit;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease,
+              border-color 0.3s ease;
+  animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+.course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--line-strong);
+}
+.course-card:active { transform: translateY(-1px) scale(0.99); }
+
+.course-card .c-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.course-card .c-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  font-size: 1.55rem;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.course-card:hover .c-icon {
+  transform: scale(1.1) rotate(-5deg);
+}
+.course-card .c-pill {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.course-card h3 {
+  margin: 6px 0 0;
+  font-size: 1.38rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.course-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+.course-card .c-stats {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.course-card.on {
+  color: #ffffff;
+  border-color: transparent;
+}
+.course-card.on::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.16) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: cardShimmer 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+.course-card.on[data-course="MBBS"] {
+  background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+  box-shadow: var(--shadow-glow);
+}
+.course-card.on[data-course="Dental"] {
+  background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+  box-shadow: var(--shadow-indigo);
+}
+.course-card.on[data-course="Nursing"] {
+  background: linear-gradient(135deg, #9333ea 0%, #e11d6a 100%);
+  box-shadow: var(--shadow-violet);
+}
+.course-card.on .c-icon { background: rgba(255, 255, 255, 0.22); }
+.course-card.on .c-pill { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+.course-card.on p,
+.course-card.on .c-stats { color: rgba(255, 255, 255, 0.9); }
+
+/* ============================================================
+   STEP 2: YEAR CARDS
    ============================================================ */
 .pick {
   position: relative;
@@ -470,7 +595,7 @@ main {
 .pick.on::after { opacity: 0.16; }
 
 /* ============================================================
-   STEP 2: SUBJECT CARDS
+   STEP 3: SUBJECT CARDS
    ============================================================ */
 .subj {
   display: flex;
@@ -551,7 +676,7 @@ main {
 .subj.on .badge { background: #fff; color: var(--rose-2); animation: none; }
 
 /* ============================================================
-   STEP 3: FILTER CHIPS & SEARCH BAR
+   STEP 4: FILTER CHIPS & SEARCH BAR
    ============================================================ */
 .row {
   display: flex;
@@ -786,7 +911,7 @@ main {
    FOOTER
    ============================================================ */
 footer {
-  max-width: 980px;
+  max-width: 1040px;
   margin: 0 auto;
   padding: 20px 18px 36px;
   text-align: center;
@@ -845,30 +970,28 @@ footer {
 <!-- Sticky Glassmorphic Header -->
 <header class="topbar">
   <div class="topbar-inner">
-    <a href="#" class="brand" aria-label="MBBS Study Hub Home">
+    <a href="#" class="brand" aria-label="MedEdu Study Hub Home">
       <!-- Custom Animated SVG Logo: Open Book + Glowing ECG Pulse -->
       <div class="logo-badge" aria-hidden="true">
         <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Open Book Base -->
           <path d="M4 9.5C4 8.395 4.895 7.5 6 7.5H11C12.657 7.5 14 8.843 14 10.5V21.5C14 20.12 12.88 19 11.5 19H6C4.895 19 4 18.105 4 17V9.5Z"
                 fill="rgba(255,255,255,0.2)" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
           <path d="M24 9.5C24 8.395 23.105 7.5 22 7.5H17C15.343 7.5 14 8.843 14 10.5V21.5C14 20.12 15.12 19 16.5 19H22C23.105 19 24 18.105 24 17V9.5Z"
                 fill="rgba(255,255,255,0.2)" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
-          <!-- Animated Heartbeat / ECG Pulse Line -->
           <path class="ecg-line" d="M2.5 13.5H8L10.3 9.2L13.5 17.5L16.5 11.2L18.4 13.5H25.5"
                 stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
       <div class="brand-text">
-        <h1>MBBS Study Hub</h1>
-        <p class="tag">Papers · Videos · Books · Notes</p>
+        <h1>MedEdu Study Hub</h1>
+        <p class="tag">MBBS · Dental (BDS) · BSc Nursing</p>
       </div>
     </a>
 
     <div class="header-actions">
       <div class="stats-pill" id="statsPill">
         <span class="dot" aria-hidden="true"></span>
-        <span id="statsText">19 subjects</span>
+        <span id="statsText">3 courses</span>
       </div>
       <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle Light/Dark Theme" title="Switch Theme">
         <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -886,22 +1009,26 @@ footer {
     <div class="hero-orb o1" aria-hidden="true"></div>
     <div class="hero-orb o2" aria-hidden="true"></div>
     <div class="hero-content">
-      <span class="hero-badge">🩺 All-in-One Medical Resource</span>
-      <h2>Smart MBBS Study, Organized by Prof.</h2>
-      <p>Previous year university papers, high-yield video lectures, standard textbooks, and quick revision notes — sab kuch ek jagah, bilkul free.</p>
+      <span class="hero-badge">🩺 All-in-One Healthcare Resource</span>
+      <h2>Smart Study Hub for MBBS, Dental & Nursing.</h2>
+      <p>Previous year university papers, high-yield video lectures, standard textbooks, and quick revision notes — sab kuch course aur year ke hisaab se ek jagah, bilkul free.</p>
     </div>
   </section>
 
-  <!-- Step 1: Select Year -->
-  <div class="step"><i>1</i><span>Select your year</span></div>
+  <!-- Step 1: Select Course -->
+  <div class="step"><i>1</i><span>Select your course</span></div>
+  <div class="grid grid-courses" id="courses"></div>
+
+  <!-- Step 2: Select Year -->
+  <div class="step"><i>2</i><span id="s2">Select your year</span></div>
   <div class="grid" id="years"></div>
 
-  <!-- Step 2: Select Subject -->
-  <div class="step"><i>2</i><span>Select subject</span></div>
+  <!-- Step 3: Select Subject -->
+  <div class="step"><i>3</i><span id="s3">Select subject</span></div>
   <div class="grid grid-subjects" id="subjects"></div>
 
-  <!-- Step 3: Study Material -->
-  <div class="step"><i>3</i><span id="s3">Study material</span></div>
+  <!-- Step 4: Study Material -->
+  <div class="step"><i>4</i><span id="s4">Study material</span></div>
   <div class="row" id="cats" role="tablist" aria-label="Material categories"></div>
 
   <!-- Upgraded Search Bar -->
@@ -923,83 +1050,220 @@ footer {
 </main>
 
 <footer>
-  Made with ❤️ for MBBS students · Keep studying, future doctor 🩺
+  Made with ❤️ for MBBS, Dental (BDS) & BSc Nursing students · Keep studying 🩺
 </footer>
 
 <!--
   ============================================================
   EXTERNAL MATERIALS.JS LINKING:
-  Apne folder me materials.js rakh kar neeche wali line use karein.
-  Agar materials.js nahi milega to neeche diya sample data
-  automatically load ho jayega!
+  Apne folder me materials.js rakh kar use karein.
+  Har item me { course, year, subject, category, title, url }
+  de sakte hain. Agar course na diya ho to default "MBBS" maana jayega!
   ============================================================
 -->
 <script src="materials.js"></script>
 <script>
-// Fallback sample data (jab tak materials.js me apna data na jodein)
+// Rich fallback sample data covering MBBS, Dental (BDS), and BSc Nursing
 const SAMPLE_MATERIALS = [
-  { year:"First Year", subject:"Anatomy", category:"Notes", title:"Upper Limb — Brachial Plexus & Nerve Injuries (High Yield)", url:"https://example.com" },
-  { year:"First Year", subject:"Anatomy", category:"Papers", title:"Anatomy University Paper 2024 — Paper I & II", url:"https://example.com" },
-  { year:"First Year", subject:"Anatomy", category:"Videos", title:"Neuroanatomy Crash Course: Cranial Nerves I–XII", url:"https://example.com" },
-  { year:"First Year", subject:"Anatomy", category:"Books", title:"BD Chaurasia Human Anatomy — Quick Reference Guide", url:"https://example.com" },
-  { year:"First Year", subject:"Physiology", category:"Notes", title:"Cardiac Cycle & ECG Interpretation Summary", url:"https://example.com" },
-  { year:"First Year", subject:"Physiology", category:"Papers", title:"Physiology Prof Exam PYQs (2019–2024)", url:"https://example.com" },
-  { year:"First Year", subject:"Biochemistry", category:"Notes", title:"Metabolic Cycles Flowchart (Glycolysis, TCA, Urea)", url:"https://example.com" },
-  { year:"Second Year", subject:"Pathology", category:"Notes", title:"General Pathology: Cell Injury, Inflammation & Healing", url:"https://example.com" },
-  { year:"Second Year", subject:"Pathology", category:"Papers", title:"Pathology University Question Bank 2024", url:"https://example.com" },
-  { year:"Second Year", subject:"Pharmacology", category:"Videos", title:"Autonomic Nervous System (ANS) Drugs — Mnemonics", url:"https://example.com" },
-  { year:"Second Year", subject:"Microbiology", category:"Books", title:"Systemic Bacteriology Rapid Revision Handbook", url:"https://example.com" },
-  { year:"Third Year Part 1", subject:"Forensic Medicine", category:"Notes", title:"Indian Penal Code (BNS) Sections for Medical Exams", url:"https://example.com" },
-  { year:"Third Year Part 1", subject:"Community Medicine", category:"Papers", title:"PSM University Papers & Epidemiology Numericals", url:"https://example.com" },
-  { year:"Third Year Part 1", subject:"ENT", category:"Videos", title:"Tympanic Membrane & Middle Ear Clinical Cases", url:"https://example.com" },
-  { year:"Third Year Part 1", subject:"Ophthalmology", category:"Notes", title:"Cataract, Glaucoma & Red Eye Differential Chart", url:"https://example.com" },
-  { year:"Third Year Part 2", subject:"Medicine", category:"Notes", title:"Cardiology & Pulmonology Bedside Case Taking Notes", url:"https://example.com" },
-  { year:"Third Year Part 2", subject:"Medicine", category:"Papers", title:"Internal Medicine Final Prof Papers (2020–2024)", url:"https://example.com" },
-  { year:"Third Year Part 2", subject:"Surgery", category:"Videos", title:"General Surgery Instruments & OSCE Revision", url:"https://example.com" },
-  { year:"Third Year Part 2", subject:"OBG", category:"Notes", title:"Obstetrics Normal Labor & High-Risk Pregnancy Guide", url:"https://example.com" },
-  { year:"Third Year Part 2", subject:"Pediatrics", category:"Books", title:"National Immunization Schedule & Milestones Chart", url:"https://example.com" }
+  // ---------- MBBS ----------
+  { course:"MBBS", year:"First Year", subject:"Anatomy", category:"Notes", title:"Upper Limb — Brachial Plexus & Nerve Injuries (High Yield)", url:"https://example.com" },
+  { course:"MBBS", year:"First Year", subject:"Anatomy", category:"Papers", title:"Anatomy University Paper 2024 — Paper I & II", url:"https://example.com" },
+  { course:"MBBS", year:"First Year", subject:"Anatomy", category:"Videos", title:"Neuroanatomy Crash Course: Cranial Nerves I–XII", url:"https://example.com" },
+  { course:"MBBS", year:"First Year", subject:"Anatomy", category:"Books", title:"BD Chaurasia Human Anatomy — Quick Reference Guide", url:"https://example.com" },
+  { course:"MBBS", year:"First Year", subject:"Physiology", category:"Notes", title:"Cardiac Cycle & ECG Interpretation Summary", url:"https://example.com" },
+  { course:"MBBS", year:"First Year", subject:"Physiology", category:"Papers", title:"Physiology Prof Exam PYQs (2019–2024)", url:"https://example.com" },
+  { course:"MBBS", year:"First Year", subject:"Biochemistry", category:"Notes", title:"Metabolic Cycles Flowchart (Glycolysis, TCA, Urea)", url:"https://example.com" },
+  { course:"MBBS", year:"Second Year", subject:"Pathology", category:"Notes", title:"General Pathology: Cell Injury, Inflammation & Healing", url:"https://example.com" },
+  { course:"MBBS", year:"Second Year", subject:"Pathology", category:"Papers", title:"Pathology University Question Bank 2024", url:"https://example.com" },
+  { course:"MBBS", year:"Second Year", subject:"Pharmacology", category:"Videos", title:"Autonomic Nervous System (ANS) Drugs — Mnemonics", url:"https://example.com" },
+  { course:"MBBS", year:"Second Year", subject:"Microbiology", category:"Books", title:"Systemic Bacteriology Rapid Revision Handbook", url:"https://example.com" },
+  { course:"MBBS", year:"Third Year Part 1", subject:"Forensic Medicine", category:"Notes", title:"BNS Sections & Toxicology High-Yield Summary", url:"https://example.com" },
+  { course:"MBBS", year:"Third Year Part 1", subject:"Community Medicine", category:"Papers", title:"PSM University Papers & Epidemiology Numericals", url:"https://example.com" },
+  { course:"MBBS", year:"Third Year Part 1", subject:"ENT", category:"Notes", title:"ENT — Ear (Otology) Complete Notes & NEET PG PYQs", url:"https://example.com" },
+  { course:"MBBS", year:"Third Year Part 1", subject:"Ophthalmology", category:"Notes", title:"Cataract, Glaucoma & Red Eye Differential Chart", url:"https://example.com" },
+  { course:"MBBS", year:"Third Year Part 2", subject:"Medicine", category:"Notes", title:"Cardiology & Pulmonology Bedside Case Taking Notes", url:"https://example.com" },
+  { course:"MBBS", year:"Third Year Part 2", subject:"Surgery", category:"Videos", title:"General Surgery Instruments & OSCE Revision", url:"https://example.com" },
+  { course:"MBBS", year:"Third Year Part 2", subject:"OBG", category:"Notes", title:"Obstetrics Normal Labor & High-Risk Pregnancy Guide", url:"https://example.com" },
+  { course:"MBBS", year:"Third Year Part 2", subject:"Pediatrics", category:"Books", title:"National Immunization Schedule & Milestones Chart", url:"https://example.com" },
+
+  // ---------- Dental (BDS) ----------
+  { course:"Dental", year:"First Year", subject:"Dental Anatomy & Histology", category:"Notes", title:"Tooth Morphology, Carving & Enamel Histology Notes", url:"https://example.com" },
+  { course:"Dental", year:"First Year", subject:"Dental Anatomy & Histology", category:"Papers", title:"BDS 1st Year Dental Anatomy PYQs (2019–2024)", url:"https://example.com" },
+  { course:"Dental", year:"First Year", subject:"General Anatomy", category:"Videos", title:"Head & Neck Osteology & Cranial Nerves for BDS", url:"https://example.com" },
+  { course:"Dental", year:"Second Year", subject:"Dental Materials", category:"Notes", title:"Impression Materials, Gypsum & Amalgam Comparison", url:"https://example.com" },
+  { course:"Dental", year:"Second Year", subject:"General Pathology", category:"Papers", title:"BDS 2nd Year Pathology Question Bank", url:"https://example.com" },
+  { course:"Dental", year:"Third Year", subject:"Oral Pathology", category:"Notes", title:"Odontogenic Cysts & Tumors — Quick Revision Chart", url:"https://example.com" },
+  { course:"Dental", year:"Third Year", subject:"General Medicine", category:"Books", title:"Medical Emergencies in Dental Chair Handbook", url:"https://example.com" },
+  { course:"Dental", year:"Final Year", subject:"Prosthodontics", category:"Notes", title:"Complete Denture Steps & Jaw Relation Notes", url:"https://example.com" },
+  { course:"Dental", year:"Final Year", subject:"Oral & Maxillofacial Surgery", category:"Videos", title:"Local Anaesthesia Nerve Blocks & Extraction Forceps", url:"https://example.com" },
+  { course:"Dental", year:"Final Year", subject:"Orthodontics", category:"Notes", title:"Angle's Classification & Cephalometric Analysis", url:"https://example.com" },
+  { course:"Dental", year:"Final Year", subject:"Periodontics", category:"Papers", title:"Final Year Periodontics University Papers", url:"https://example.com" },
+
+  // ---------- BSc Nursing ----------
+  { course:"Nursing", year:"Semester 1", subject:"Applied Anatomy", category:"Notes", title:"Human Body Systems — Diagrammatic Nursing Notes", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 1", subject:"Nursing Foundation I", category:"Notes", title:"Vital Signs, Bed Making & Nursing Process (ADPIE)", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 1", subject:"Nursing Foundation I", category:"Papers", title:"BSc Nursing Sem 1 Foundations PYQs", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 2", subject:"Applied Nutrition & Dietetics", category:"Notes", title:"Balanced Diet, Therapeutic Diets & Deficiency Disorders", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 2", subject:"Nursing Foundation II", category:"Videos", title:"Medication Administration & Sterile Procedures Demo", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 3", subject:"Adult Health Nursing I", category:"Notes", title:"Fluid & Electrolyte Imbalance, Burns & Shock Care", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 3", subject:"Pharmacology I", category:"Videos", title:"Drug Calculations & IV Flow Rate Formulae", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 4", subject:"Adult Health Nursing II", category:"Papers", title:"Adult Health Nursing II University Exam Solved Questions", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 4", subject:"Pathology II & Genetics", category:"Notes", title:"Common Genetic Disorders & Systemic Pathology Basics", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 5", subject:"Child Health Nursing I", category:"Notes", title:"Pediatric Milestones, Neonatal Resuscitation & IMNCI", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 5", subject:"Mental Health Nursing I", category:"Notes", title:"Therapeutic Communication & Psychiatric Drugs", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 6", subject:"Midwifery/OBG Nursing I", category:"Notes", title:"Antenatal Care, Partograph & Normal Labor Guide", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 6", subject:"Nursing Management & Leadership", category:"Papers", title:"Nursing Management Sem 6 Important Questions", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 7", subject:"Community Health Nursing II", category:"Books", title:"National Health Programs & Immunization Guide", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 7", subject:"Nursing Research & Statistics", category:"Videos", title:"Research Design, Sampling & Mean/Median/Mode", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 8", subject:"Internship", category:"Notes", title:"Clinical Rotation Logbook & Competency Checklist", url:"https://example.com" }
 ];
 
-// Use external window.MATERIALS if loaded and non-empty; otherwise use sample data
-const MATERIALS = (Array.isArray(window.MATERIALS) && window.MATERIALS.length > 0)
+// Load external window.MATERIALS if present; default missing `course` to "MBBS" for backwards compatibility
+const RAW_MATERIALS = (Array.isArray(window.MATERIALS) && window.MATERIALS.length > 0)
   ? window.MATERIALS
   : SAMPLE_MATERIALS;
 
-const YEARS = {
-  "First Year": {
-    n: "1", tag: "Pre-clinical", title: "First Prof",
-    desc: "Anatomy, Physiology, Biochemistry",
-    subs: ["Anatomy", "Physiology", "Biochemistry"]
+const MATERIALS = RAW_MATERIALS.map(m => ({
+  ...m,
+  course: m.course || "MBBS"
+}));
+
+const COURSES = {
+  "MBBS": {
+    icon: "🩺",
+    pill: "5.5 Years",
+    title: "MBBS",
+    desc: "Pre-clinical, Para-clinical & Final Prof — complete university & NEET PG resources.",
+    years: {
+      "First Year": {
+        n: "1", tag: "Pre-clinical", title: "First Prof",
+        desc: "Anatomy, Physiology, Biochemistry",
+        subs: ["Anatomy", "Physiology", "Biochemistry"]
+      },
+      "Second Year": {
+        n: "2", tag: "Para-clinical", title: "Second Prof",
+        desc: "Pathology, Pharmacology, Microbiology",
+        subs: ["Pathology", "Pharmacology", "Microbiology"]
+      },
+      "Third Year Part 1": {
+        n: "3", tag: "Clinical Part I", title: "Third Prof Part 1",
+        desc: "Forensic Medicine, Community Medicine, ENT, Ophthalmology",
+        subs: ["Forensic Medicine", "Community Medicine", "ENT", "Ophthalmology"]
+      },
+      "Third Year Part 2": {
+        n: "3", tag: "Final Prof", title: "Third Prof Part 2",
+        desc: "Medicine, Surgery, OBG, Pediatrics, Orthopaedics, Psychiatry, Dermatology, Radiology, Anaesthesiology",
+        subs: ["Medicine", "Surgery", "OBG", "Pediatrics", "Orthopaedics", "Psychiatry", "Dermatology", "Radiology", "Anaesthesiology"]
+      }
+    }
   },
-  "Second Year": {
-    n: "2", tag: "Para-clinical", title: "Second Prof",
-    desc: "Pathology, Pharmacology, Microbiology",
-    subs: ["Pathology", "Pharmacology", "Microbiology"]
+  "Dental": {
+    icon: "🦷",
+    pill: "4+1 Years",
+    title: "Dental (BDS)",
+    desc: "Dental Anatomy, Oral Pathology, Prosthodontics, Oral Surgery, Orthodontics & more.",
+    years: {
+      "First Year": {
+        n: "1", tag: "Basic Sciences", title: "First Year BDS",
+        desc: "General Anatomy, Physiology & Biochemistry, Dental Anatomy & Histology",
+        subs: ["General Anatomy", "General Physiology & Biochemistry", "Dental Anatomy & Histology"]
+      },
+      "Second Year": {
+        n: "2", tag: "Para-clinical", title: "Second Year BDS",
+        desc: "General Pathology, Microbiology, Pharmacology, Dental Materials",
+        subs: ["General Pathology", "Microbiology", "General Pharmacology", "Dental Materials"]
+      },
+      "Third Year": {
+        n: "3", tag: "Clinical Basics", title: "Third Year BDS",
+        desc: "Oral Pathology, General Medicine, General Surgery",
+        subs: ["Oral Pathology", "General Medicine", "General Surgery"]
+      },
+      "Final Year": {
+        n: "4", tag: "Final Year", title: "Final Year BDS",
+        desc: "Prosthodontics, Oral Surgery, Orthodontics, Periodontics, Endodontics, Oral Medicine, Pedodontics, Public Health Dentistry",
+        subs: ["Prosthodontics", "Oral & Maxillofacial Surgery", "Orthodontics", "Periodontics", "Conservative & Endodontics", "Oral Medicine & Radiology", "Pedodontics", "Public Health Dentistry"]
+      }
+    }
   },
-  "Third Year Part 1": {
-    n: "3", tag: "Clinical Part I", title: "Third Prof Part 1",
-    desc: "Forensic Medicine, Community Medicine, ENT, Ophthalmology",
-    subs: ["Forensic Medicine", "Community Medicine", "ENT", "Ophthalmology"]
-  },
-  "Third Year Part 2": {
-    n: "3", tag: "Final Prof", title: "Third Prof Part 2",
-    desc: "Medicine, Surgery, OBG, Pediatrics, Orthopaedics, Psychiatry, Dermatology, Radiology, Anaesthesiology",
-    subs: ["Medicine", "Surgery", "OBG", "Pediatrics", "Orthopaedics", "Psychiatry", "Dermatology", "Radiology", "Anaesthesiology"]
+  "Nursing": {
+    icon: "👩‍⚕️",
+    pill: "8 Semesters",
+    unit: "semester",
+    unitPlural: "semesters",
+    title: "BSc Nursing",
+    desc: "INC Revised Syllabus — Semester 1 to 8: Foundations, Adult Health, Child Health, Mental Health, OBG & Internship.",
+    years: {
+      "Semester 1": {
+        n: "1", tag: "Year 1 · Sem 1", title: "Semester 1",
+        desc: "Applied Anatomy, Applied Physiology, Applied Sociology, Applied Psychology, Nursing Foundation I",
+        subs: ["Applied Anatomy", "Applied Physiology", "Applied Sociology", "Applied Psychology", "Nursing Foundation I"]
+      },
+      "Semester 2": {
+        n: "2", tag: "Year 1 · Sem 2", title: "Semester 2",
+        desc: "Applied Biochemistry, Applied Nutrition & Dietetics, Nursing Foundation II, Health/Nursing Informatics & Technology",
+        subs: ["Applied Biochemistry", "Applied Nutrition & Dietetics", "Nursing Foundation II", "Health/Nursing Informatics & Technology"]
+      },
+      "Semester 3": {
+        n: "3", tag: "Year 2 · Sem 3", title: "Semester 3",
+        desc: "Applied Microbiology & Infection Control, Pharmacology I, Pathology I, Adult Health Nursing I",
+        subs: ["Applied Microbiology & Infection Control", "Pharmacology I", "Pathology I", "Adult Health Nursing I"]
+      },
+      "Semester 4": {
+        n: "4", tag: "Year 2 · Sem 4", title: "Semester 4",
+        desc: "Pharmacology II, Pathology II & Genetics, Adult Health Nursing II, Professionalism, Professional Values & Ethics",
+        subs: ["Pharmacology II", "Pathology II & Genetics", "Adult Health Nursing II", "Professionalism, Professional Values & Ethics"]
+      },
+      "Semester 5": {
+        n: "5", tag: "Year 3 · Sem 5", title: "Semester 5",
+        desc: "Child Health Nursing I, Mental Health Nursing I, Community Health Nursing I, Educational Technology, Forensic Nursing",
+        subs: ["Child Health Nursing I", "Mental Health Nursing I", "Community Health Nursing I", "Educational Technology/Nursing Education", "Introduction to Forensic Nursing & Indian Laws"]
+      },
+      "Semester 6": {
+        n: "6", tag: "Year 3 · Sem 6", title: "Semester 6",
+        desc: "Child Health Nursing II, Mental Health Nursing II, Nursing Management & Leadership, Midwifery/OBG Nursing I",
+        subs: ["Child Health Nursing II", "Mental Health Nursing II", "Nursing Management & Leadership", "Midwifery/OBG Nursing I"]
+      },
+      "Semester 7": {
+        n: "7", tag: "Year 4 · Sem 7", title: "Semester 7",
+        desc: "Community Health Nursing II, Nursing Research & Statistics, Midwifery/OBG Nursing II",
+        subs: ["Community Health Nursing II", "Nursing Research & Statistics", "Midwifery/OBG Nursing II"]
+      },
+      "Semester 8": {
+        n: "8", tag: "Year 4 · Sem 8", title: "Semester 8",
+        desc: "Internship (Clinical Practice — Community Health, Adult Health, Child Health, Mental Health, Midwifery/OBG)",
+        subs: ["Internship"]
+      }
+    }
   }
 };
 
 const SI = {
+  // MBBS
   "Anatomy": "🦴", "Physiology": "❤️", "Biochemistry": "⚡",
   "Pathology": "🔬", "Pharmacology": "💊", "Microbiology": "🦠",
   "Forensic Medicine": "⚖️", "Community Medicine": "🏘️", "ENT": "👂", "Ophthalmology": "👁️",
   "Medicine": "🩺", "Surgery": "✂️", "OBG": "🤰", "Pediatrics": "🧒",
-  "Orthopaedics": "🦿", "Psychiatry": "🧠", "Dermatology": "🧴", "Radiology": "🩻", "Anaesthesiology": "😴"
+  "Orthopaedics": "🦿", "Psychiatry": "🧠", "Dermatology": "🧴", "Radiology": "🩻", "Anaesthesiology": "😴",
+  // Dental (BDS)
+  // BSc Nursing (INC Revised Syllabus — Sem 1 to 8)
+  "Applied Anatomy": "🦴", "Applied Physiology": "❤️", "Applied Sociology": "👥", "Applied Psychology": "🧠",
+  "Nursing Foundation I": "🏥", "Applied Biochemistry": "⚡", "Applied Nutrition & Dietetics": "🥗",
+  "Nursing Foundation II": "🩺", "Health/Nursing Informatics & Technology": "💻",
+  "Applied Microbiology & Infection Control": "🦠", "Pharmacology I": "💊", "Pathology I": "🔬",
+  "Adult Health Nursing I": "⚕️", "Pharmacology II": "💉", "Pathology II & Genetics": "🧬",
+  "Adult Health Nursing II": "🩺", "Professionalism, Professional Values & Ethics": "🤝",
+  "Child Health Nursing I": "👶", "Mental Health Nursing I": "🧘", "Community Health Nursing I": "🏘️",
+  "Educational Technology/Nursing Education": "🎓", "Introduction to Forensic Nursing & Indian Laws": "⚖️",
+  "Child Health Nursing II": "🧒", "Mental Health Nursing II": "🧠", "Nursing Management & Leadership": "📋",
+  "Midwifery/OBG Nursing I": "🤰", "Community Health Nursing II": "🌍", "Nursing Research & Statistics": "📊",
+  "Midwifery/OBG Nursing II": "🤱", "Internship": "🏅"
 };
 
 const CI = { Papers: "📄", Videos: "🎬", Books: "📚", Notes: "📝" };
 
-let year = "First Year";
-let subj = YEARS[year].subs[0];
+let course = "MBBS";
+let year = Object.keys(COURSES[course].years)[0];
+let subj = COURSES[course].years[year].subs[0];
 let cat = "All";
 let q = "";
 
@@ -1017,18 +1281,21 @@ function h(tag, props, ...kids) {
   return e;
 }
 
-const count = (y, s) => MATERIALS.filter(m => m.year === y && m.subject === s).length;
+const countSubj = (c, y, s) => MATERIALS.filter(m => m.course === c && m.year === y && m.subject === s).length;
+const countCourse = (c) => MATERIALS.filter(m => m.course === c).length;
+const courseSubjTotal = (c) => Object.values(COURSES[c].years).reduce((acc, d) => acc + d.subs.length, 0);
 
 // Update header stats pill
-const totalSubjects = Object.values(YEARS).reduce((acc, d) => acc + d.subs.length, 0);
-$("statsText").textContent = `${totalSubjects} subjects · ${MATERIALS.length} items`;
+const allCoursesCount = Object.keys(COURSES).length;
+const allSubjectsCount = Object.keys(COURSES).reduce((acc, c) => acc + courseSubjTotal(c), 0);
+$("statsText").textContent = `${allCoursesCount} courses · ${allSubjectsCount} subjects · ${MATERIALS.length} items`;
 
 /* ============================================================
    THEME TOGGLE (WITH LOCALSTORAGE)
    ============================================================ */
 function setTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
-  localStorage.setItem("mbbs-theme", theme);
+  localStorage.setItem("mededu-theme", theme);
   const icon = $("themeIcon");
   if (theme === "dark") {
     icon.innerHTML = `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`;
@@ -1037,7 +1304,7 @@ function setTheme(theme) {
   }
 }
 
-const savedTheme = localStorage.getItem("mbbs-theme")
+const savedTheme = localStorage.getItem("mededu-theme")
   || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 setTheme(savedTheme);
 
@@ -1047,12 +1314,43 @@ $("themeToggle").addEventListener("click", () => {
 });
 
 /* ============================================================
-   RENDER UI
+   RENDER UI (4-STEP FLOW)
    ============================================================ */
 function render() {
-  // 1. Year cards
-  $("years").replaceChildren(...Object.entries(YEARS).map(([y, d], idx) => {
-    const total = d.subs.reduce((n, s) => n + count(y, s), 0);
+  const activeCourse = COURSES[course];
+  const yearsObj = activeCourse.years;
+
+  // 1. Course cards
+  $("courses").replaceChildren(...Object.entries(COURSES).map(([cKey, cData], idx) => {
+    const totalSubs = courseSubjTotal(cKey);
+    const totalItems = countCourse(cKey);
+    const totalYears = Object.keys(cData.years).length;
+    return h("button", {
+      class: "course-card" + (cKey === course ? " on" : ""),
+      "data-course": cKey,
+      style: `--i:${idx}`,
+      onclick: () => {
+        course = cKey;
+        year = Object.keys(COURSES[course].years)[0];
+        subj = COURSES[course].years[year].subs[0];
+        cat = "All";
+        render();
+      }
+    },
+      h("div", { class: "c-top" },
+        h("span", { class: "c-icon" }, cData.icon),
+        h("span", { class: "c-pill" }, cData.pill)
+      ),
+      h("h3", {}, cData.title),
+      h("p", {}, cData.desc),
+      h("div", { class: "c-stats" }, `${totalYears} ${cData.unitPlural || "years"} · ${totalSubs} subjects · ${totalItems} items`)
+    );
+  }));
+
+  // 2. Year / Semester cards
+  $("s2").textContent = `${activeCourse.title} — select your ${activeCourse.unit || "year"}`;
+  $("years").replaceChildren(...Object.entries(yearsObj).map(([y, d], idx) => {
+    const total = d.subs.reduce((n, s) => n + countSubj(course, y, s), 0);
     return h("button", {
       class: "pick" + (y === year ? " on" : ""),
       "data-n": d.n,
@@ -1068,9 +1366,10 @@ function render() {
     );
   }));
 
-  // 2. Subject cards
-  $("subjects").replaceChildren(...YEARS[year].subs.map((s, idx) => {
-    const n = count(year, s);
+  // 3. Subject cards
+  $("s3").textContent = `${yearsObj[year].title} — select subject`;
+  $("subjects").replaceChildren(...yearsObj[year].subs.map((s, idx) => {
+    const n = countSubj(course, year, s);
     return h("button", {
       class: "subj" + (s === subj ? " on" : ""),
       style: `--i:${idx}`,
@@ -1085,8 +1384,8 @@ function render() {
     );
   }));
 
-  // 3. Section title & category chips
-  $("s3").textContent = `${subj} — study material`;
+  // 4. Category chips & material list
+  $("s4").textContent = `${subj} — study material`;
   $("cats").replaceChildren(...["All", "Papers", "Videos", "Books", "Notes"].map(c =>
     h("button", {
       class: "chip" + (c === cat ? " on" : ""),
@@ -1099,6 +1398,7 @@ function render() {
   // Filter materials
   const search = q.trim().toLowerCase();
   const items = MATERIALS.filter(m =>
+    m.course === course &&
     m.year === year &&
     m.subject === subj &&
     (cat === "All" || m.category === cat) &&
@@ -1118,7 +1418,7 @@ function render() {
         h("span", { class: "free-pill" }, "FREE")
       ),
       h("b", {}, m.title || "Untitled"),
-      h("small", {}, `${subj} · ${year}`),
+      h("small", {}, `${activeCourse.title} · ${yearsObj[year].title} · ${subj}`),
       ok ? h("a", {
         class: "open",
         href: m.url,
