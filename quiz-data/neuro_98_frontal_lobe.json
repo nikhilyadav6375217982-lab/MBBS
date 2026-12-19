@@ -1,0 +1,147 @@
+{
+  "subject": "Medicine",
+  "specialty": "Neurology",
+  "topic": "Frontal Lobe",
+  "questions": [
+    {
+      "id": 1,
+      "question": "A 55-year-old man shows sudden personality change after head trauma. He makes inappropriate jokes, is disinhibited, shows poor social judgment and impulsivity. Memory and language are normal. Which area is most likely damaged?",
+      "options": ["Dorsolateral prefrontal cortex", "Orbitofrontal (ventromedial) cortex", "Anterior cingulate gyrus", "Broca's area"],
+      "answer": 1,
+      "explanation": "Orbitofrontal cortex की injury से disinhibition, impulsivity, inappropriate behaviour और poor social judgment होता है (Phineas Gage). Dorsolateral में executive dysfunction होता है, anterior cingulate में apathy/abulia."
+    },
+    {
+      "id": 2,
+      "question": "A 68-year-old woman with anterior communicating artery aneurysm rupture is awake but does not speak or move spontaneously. She follows eyes but shows no emotion or initiative. Which structure is bilaterally involved?",
+      "options": ["Anterior cingulate gyrus / medial frontal cortex", "Pons ventral base", "Occipital cortex", "Hippocampus"],
+      "answer": 0,
+      "explanation": "Akinetic mutism bilateral anterior cingulate / medial frontal (ACA territory) lesion में होता है. Pons ventral base की lesion locked-in syndrome देती है, जिसमें eye movements preserved होती हैं पर patient aware और responsive होता है."
+    },
+    {
+      "id": 3,
+      "question": "A patient with a frontal tumour keeps sorting cards by the old rule even after the rule is changed. Which test best demonstrates this deficit?",
+      "options": ["Mini-Mental State Examination", "Wisconsin Card Sorting Test", "Boston Naming Test", "Rey-Osterrieth Complex Figure"],
+      "answer": 1,
+      "explanation": "Wisconsin Card Sorting Test dorsolateral prefrontal (executive function) test है. Perseveration और set-shifting की कमी इसमें पकड़ में आती है."
+    },
+    {
+      "id": 4,
+      "question": "A 72-year-old man has a magnetic gait (feet stuck to floor), urinary urgency/incontinence and mild cognitive decline. CT shows ventriculomegaly out of proportion to sulcal atrophy. Best next step?",
+      "options": ["Start levodopa", "Large-volume lumbar puncture (tap test), then VP shunt if improved", "Start donepezil", "Observation only"],
+      "answer": 1,
+      "explanation": "यह Normal Pressure Hydrocephalus की triad है (gait apraxia, incontinence, dementia). Tap test positive हो तो VP shunt से सुधार होता है. Gait apraxia frontal lobe dysfunction का classic sign है."
+    },
+    {
+      "id": 5,
+      "question": "On examination, stroking the palm of a patient causes involuntary flexion of fingers that cannot be released. This grasp reflex indicates a lesion in:",
+      "options": ["Contralateral medial/premotor frontal lobe", "Ipsilateral cerebellum", "Contralateral occipital lobe", "Ipsilateral temporal lobe"],
+      "answer": 0,
+      "explanation": "Grasp reflex एक frontal release sign है, जो contralateral medial frontal / premotor area की lesion में दिखता है. Snout, palmomental और glabellar reflex भी frontal release signs हैं."
+    },
+    {
+      "id": 6,
+      "question": "A patient with an acute left frontal eye field (FEF) infarct is examined. In the acute stage, the eyes will deviate:",
+      "options": ["To the right (away from lesion)", "To the left (towards lesion)", "Upward", "Downward"],
+      "answer": 1,
+      "explanation": "Destructive lesion में eyes lesion की तरफ़ deviate होती हैं, क्योंकि opposite FEF का pull unopposed रहता है. Irritative (seizure) focus में eyes lesion से दूसरी तरफ़ जाती हैं. FEF Brodmann area 8 है."
+    },
+    {
+      "id": 7,
+      "question": "A 64-year-old man has right hemiparesis (face and arm > leg). His speech is effortful, non-fluent, with telegraphic output. He understands commands well but cannot repeat sentences. Most likely diagnosis and vessel?",
+      "options": ["Wernicke aphasia, inferior division MCA", "Broca aphasia, superior division MCA", "Conduction aphasia, ACA", "Global aphasia, PCA"],
+      "answer": 1,
+      "explanation": "Non-fluent speech, intact comprehension और poor repetition Broca aphasia है (inferior frontal gyrus, areas 44/45). Superior division MCA stroke में face-arm weakness साथ होती है."
+    },
+    {
+      "id": 8,
+      "question": "A 58-year-old man becomes disinhibited, eats compulsively (hyperorality), shows loss of empathy and repetitive behaviours over 2 years. Memory is relatively preserved. MRI shows frontotemporal atrophy. Diagnosis?",
+      "options": ["Alzheimer's disease", "Behavioural variant frontotemporal dementia", "Lewy body dementia", "Vascular dementia"],
+      "answer": 1,
+      "explanation": "Early behavioural change, loss of empathy, hyperorality और compulsions के साथ relatively preserved memory bvFTD की पहचान है. Alzheimer's में early amnesia होता है."
+    },
+    {
+      "id": 9,
+      "question": "A 50-year-old woman has progressive anosmia and personality change. Fundus: optic atrophy in the right eye and papilledema in the left eye. Most likely cause?",
+      "options": ["Pituitary adenoma", "Right olfactory groove meningioma", "Craniopharyngioma", "Optic neuritis"],
+      "answer": 1,
+      "explanation": "Foster Kennedy syndrome: ipsilateral optic atrophy (direct pressure), contralateral papilledema (raised ICP) और anosmia. Classic cause olfactory groove meningioma या frontal lobe tumour है."
+    },
+    {
+      "id": 10,
+      "question": "A 60-year-old hypertensive woman has sudden weakness and sensory loss in the right leg more than the arm, with urinary incontinence and abulia. Which artery is occluded?",
+      "options": ["Left MCA", "Left ACA", "Left PCA", "Basilar artery"],
+      "answer": 1,
+      "explanation": "ACA stroke में contralateral leg > arm weakness (paracentral lobule), urinary incontinence और abulia/frontal signs होते हैं. MCA में face-arm > leg प्रभावित होता है."
+    },
+    {
+      "id": 11,
+      "question": "A patient after medial frontal infarct reports that his left hand grabs objects and unbuttons his shirt on its own, against his will. Which lesion is most likely?",
+      "options": ["Posterior parietal cortex only", "Medial frontal cortex / anterior corpus callosum", "Cerebellar vermis", "Occipital pole"],
+      "answer": 1,
+      "explanation": "Alien hand syndrome का frontal variant (grasping hand) medial frontal / SMA की lesion में होता है, callosal variant anterior corpus callosum में. Posterior variant parietal lesion में होता है."
+    },
+    {
+      "id": 12,
+      "question": "A 16-year-old boy has brief, stereotyped, bizarre hypermotor events (thrashing, vocalisation) arising from sleep, clusters nightly, with no postictal confusion. EEG may be normal. Family history is positive. The likely genetic defect involves:",
+      "options": ["CHRNA4 (nicotinic acetylcholine receptor)", "SCN1A", "GABRG2 only", "LGI1"],
+      "answer": 0,
+      "explanation": "यह Autosomal Dominant Nocturnal Frontal Lobe Epilepsy (ADNFLE) है, जिसमें CHRNA4/CHRNB2 mutation होती है. Frontal seizures short, hypermotor, sleep-related होते हैं और postictal confusion कम होता है. Carbamazepine से अच्छा response मिलता है."
+    },
+    {
+      "id": 13,
+      "question": "A 30-year-old has focal clonic jerks starting in the left thumb, spreading to the hand, arm and face over seconds with preserved awareness. Seizure focus is in:",
+      "options": ["Right precentral gyrus (primary motor cortex)", "Left postcentral gyrus", "Right occipital cortex", "Left mesial temporal lobe"],
+      "answer": 0,
+      "explanation": "Jacksonian march primary motor cortex (Brodmann area 4) से होता है और contralateral hemisphere की precentral gyrus में originate करता है. Awareness preserved होने से यह focal aware seizure है."
+    },
+    {
+      "id": 14,
+      "question": "A bedside test where the patient is asked to repeat the sequence 'fist - edge - palm' and fails to sequence the movements is called:",
+      "options": ["Romberg test", "Luria three-step test", "Finger-nose test", "Tinel test"],
+      "answer": 1,
+      "explanation": "Luria's fist-edge-palm test frontal lobe (premotor/prefrontal) motor sequencing की जाँच है."
+    },
+    {
+      "id": 15,
+      "question": "MRI of a 62-year-old with headache and confusion shows a ring-enhancing necrotic mass in the frontal lobe crossing the genu of the corpus callosum into the opposite hemisphere. Diagnosis?",
+      "options": ["Meningioma", "Glioblastoma (butterfly glioma)", "Brain abscess", "Primary CNS lymphoma only"],
+      "answer": 1,
+      "explanation": "Corpus callosum के genu को cross करने वाली butterfly pattern की ring-enhancing necrotic mass GBM की classic presentation है."
+    },
+    {
+      "id": 16,
+      "question": "After a fall on the forehead, a patient complains of loss of smell. Most common mechanism?",
+      "options": ["Contusion of the occipital lobe", "Shearing of olfactory filaments at the cribriform plate", "Damage to the optic chiasm", "Oculomotor nerve injury"],
+      "answer": 1,
+      "explanation": "Head trauma के बाद anosmia का सबसे common कारण cribriform plate पर olfactory nerve filaments का shearing है. Cribriform plate fracture में CSF rhinorrhoea भी हो सकती है."
+    },
+    {
+      "id": 17,
+      "question": "Brodmann area 8 corresponds to which function?",
+      "options": ["Primary motor cortex", "Frontal eye field", "Broca's area", "Primary somatosensory cortex"],
+      "answer": 1,
+      "explanation": "Area 4 primary motor cortex, area 6 premotor/SMA, area 8 frontal eye field, areas 44/45 Broca's area हैं."
+    },
+    {
+      "id": 18,
+      "question": "A patient after ACA-MCA watershed infarct speaks very little and non-fluently, but repeats long sentences perfectly with good comprehension. Diagnosis?",
+      "options": ["Broca aphasia", "Transcortical motor aphasia", "Conduction aphasia", "Anomic aphasia"],
+      "answer": 1,
+      "explanation": "Non-fluent speech, intact comprehension और intact repetition transcortical motor aphasia की पहचान है. Lesion Broca area के आगे/ऊपर (watershed) होती है. Broca aphasia में repetition impaired होता है."
+    },
+    {
+      "id": 19,
+      "question": "A patient with bilateral frontal damage picks up a pen placed before him and starts writing, picks up a comb and combs his hair, even though not asked, and cannot stop. This is:",
+      "options": ["Perseveration", "Utilization behaviour", "Apraxia", "Echopraxia only"],
+      "answer": 1,
+      "explanation": "Utilization behaviour में सामने रखी चीज़ें अपने आप use होने लगती हैं. इसमें inhibitory control खत्म हो जाता है और यह frontal lobe damage का sign है."
+    },
+    {
+      "id": 20,
+      "question": "A 17-year-old with chronic frontal sinusitis develops fever, headache, personality change and a forehead swelling. CT shows a ring-enhancing frontal lesion. Most likely diagnosis?",
+      "options": ["Frontal lobe abscess with Pott's puffy tumour", "Glioma", "Metastasis", "Neurocysticercosis"],
+      "answer": 0,
+      "explanation": "Frontal sinusitis से contiguous spread होकर frontal lobe abscess बनता है. Forehead में subperiosteal abscess को Pott's puffy tumour कहते हैं. Treatment: drainage और antibiotics (cephalosporin + metronidazole)."
+    }
+  ]
+}
