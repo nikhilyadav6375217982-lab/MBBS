@@ -7,45 +7,25 @@
 
    year     : "First Year", "Second Year", "Third Year Part 1", "Third Year Part 2"
    category : "Papers", "Videos", "Books" ya "Notes"
-   subject  : Anatomy, Physiology, Biochemistry, Pathology, Pharmacology,
-              Microbiology, Forensic Medicine, Community Medicine, ENT,
-              Ophthalmology, Medicine, Surgery, OBG, Pediatrics, Orthopaedics
+   subject  : First Year  -> Anatomy, Physiology, Biochemistry
+              Second Year -> Pathology, Pharmacology, Microbiology
+              Third Year Part 1 -> Forensic Medicine, Community Medicine, ENT, Ophthalmology
+              Third Year Part 2 -> Medicine, Surgery, OBG, Pediatrics, Orthopaedics,
+                                   Psychiatry, Dermatology, Radiology, Anaesthesiology
    url      : https:// se shuru hone wala link (Drive / YouTube / apni file)
    Har line ke aakhir me comma (,) zaroor lagayein.
    ============================================================ */
-/* ============================================================
-   MBBS 2019 BATCH — FINAL YEAR (Third Year Part 2) PAPERS
-   Medicine, Surgery, OBG & Pediatrics: Paper I & Paper II
-   सिर्फ url:"..." के अंदर अपना Google Drive लिंक पेस्ट करें।
-   ============================================================ */
-
 window.MATERIALS = [
-  // Medicine (Paper I & II)
-  { course: "MBBS", year: "Third Year Part 2", subject: "Medicine", category: "Papers", title: "Medicine Paper I (2019 Batch)", url: "https://nikhilyadav6375217982-lab.github.io/MBBS/Medicine-1.pdf" },
-  { course: "MBBS", year: "Third Year Part 2", subject: "Medicine", category: "Papers", title: "Medicine Paper II (2019 Batch)", url: "https://nikhilyadav6375217982-lab.github.io/MBBS/Medicine-2.pdf" },
-
-  // Surgery (Paper I & II)
-  { course: "MBBS", year: "Third Year Part 2", subject: "Surgery", category: "Papers", title: "Surgery Paper I (2019 Batch)", url: "https://nikhilyadav6375217982-lab.github.io/MBBS/Surgery-1.pdf" },
-  { course: "MBBS", year: "Third Year Part 2", subject: "Surgery", category: "Papers", title: "Surgery Paper II (2019 Batch)", url: "https://nikhilyadav6375217982-lab.github.io/MBBS/Surgery-2.pdf" },
-
-  // OBG / Obs & Gynae (Paper I & II)
-  { course: "MBBS", year: "Third Year Part 2", subject: "OBG", category: "Papers", title: "Obs & Gynae Paper I (2019 Batch)", url: "https://nikhilyadav6375217982-lab.github.io/MBBS/Obg-1.pdf" },
-  { course: "MBBS", year: "Third Year Part 2", subject: "OBG", category: "Papers", title: "Obs & Gynae Paper II (2019 Batch)", url: "https://nikhilyadav6375217982-lab.github.io/MBBS/Obg-2.pdf" },
-
-  {
-    course: "MBBS",
-    year: "Third Year Part 2",
-    subject: "Pediatrics",
-    category: "Papers",
-    title: "Pediatrics Paper (2019 Batch)",
-    url: "https://nikhilyadav6375217982-lab.github.io/MBBS/Pediatrics-2019.pdf"
-  },
-  {
-    course: "MBBS",
-    year: "Third Year Part 2",
-    subject: "Medicine",
-    category: "Books",
-    title: "Clinical Methods (Chugh)",
-    url: "https://nikhilyadav6375217982-lab.github.io/MBBS/Clinical_methods_chugh_260330_162310.pdf"
-  }
+  { year:"First Year", subject:"Anatomy", category:"Notes",
+    title:"Anatomy - High-Yield Revision Notes", url:"https://mededustudyhub.in/notes-anatomy.html" },
+  { year:"First Year", subject:"Anatomy", category:"Notes",
+    title:"Anatomy - 10 Practice MCQs with Answers", url:"https://mededustudyhub.in/notes-anatomy.html#mcqs" },
+  { year:"First Year", subject:"Physiology", category:"Notes",
+    title:"Physiology - High-Yield Revision Notes", url:"https://mededustudyhub.in/notes-physiology.html" },
+  { year:"First Year", subject:"Physiology", category:"Notes",
+    title:"Physiology - 10 Practice MCQs with Answers", url:"https://mededustudyhub.in/notes-physiology.html#mcqs" },
+  { year:"First Year", subject:"Biochemistry", category:"Notes",
+    title:"Biochemistry - High-Yield Revision Notes", url:"https://mededustudyhub.in/notes-biochemistry.html" },
+  { year:"First Year", subject:"Biochemistry", category:"Notes",
+    title:"Biochemistry - 10 Practice MCQs with Answers", url:"https://mededustudyhub.in/notes-biochemistry.html#mcqs" },
 ];
