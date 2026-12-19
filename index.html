@@ -868,6 +868,11 @@ main {
   box-shadow: 0 6px 16px rgba(13, 148, 136, 0.24);
   transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
 }
+button.open { border: 0; font-family: inherit; cursor: pointer; width: 100%; }
+.mat.soon { opacity: 0.62; }
+.mat .note-line { margin-top: auto; color: var(--muted); font-size: 0.82rem; font-weight: 600; }
+.back-row { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.back-row .ttl { font-weight: 700; font-size: 1.02rem; }
 .open:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 22px rgba(2, 132, 199, 0.34);
@@ -966,6 +971,88 @@ footer .footer-links a:hover, footer .footer-links a:focus-visible { text-decora
     scroll-behavior: auto !important;
   }
 }
+
+/* ============================================================
+   DESIGN REFRESH v3 — 3D LOOK (override layer)
+   ============================================================ */
+:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 2px; border-radius: 12px; }
+
+/* Floating colour orbs behind everything */
+body::before { content: ""; position: fixed; inset: -10%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(420px 420px at 12% 18%, rgba(13,148,136,.22), transparent 70%),
+    radial-gradient(380px 380px at 88% 12%, rgba(2,132,199,.22), transparent 70%),
+    radial-gradient(460px 460px at 70% 90%, rgba(99,102,241,.16), transparent 70%);
+  animation: orbFloat 16s ease-in-out infinite alternate; }
+@keyframes orbFloat { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(2%,3%,0) scale(1.08); } }
+
+/* Step headings: raised 3D badge */
+.step { display: flex; align-items: center; gap: 12px; margin: 32px 0 16px; font-family: "Plus Jakarta Sans","Inter",sans-serif; font-weight: 800; letter-spacing: -0.01em; }
+.step i { flex: none; width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; font-style: normal; font-size: .95rem; font-weight: 800; color: #fff;
+  background: linear-gradient(145deg, #14b8a6, #0284c7);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 5px 0 #0b5f73, 0 12px 20px rgba(2,132,199,.3); transform: translateY(-2px); }
+.step::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--line-strong), transparent); }
+
+/* 3D cards: depth, glossy top light, tilt on hover */
+.course-card, .pick, .subj, .mat {
+  --rx: 0deg; --ry: 0deg; --ty: 0px;
+  border: 1px solid var(--line); border-radius: 22px;
+  background: linear-gradient(160deg, rgba(255,255,255,.55) 0%, transparent 42%), var(--card);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 1px 0 var(--line-strong), 0 10px 0 -4px rgba(13,148,136,.12), 0 18px 34px rgba(15,38,60,.12);
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--ty));
+  transform-style: preserve-3d; will-change: transform;
+  transition: transform .18s ease-out, box-shadow .25s ease, border-color .25s ease;
+  animation-fill-mode: backwards !important; }
+[data-theme="dark"] .course-card, [data-theme="dark"] .pick, [data-theme="dark"] .subj, [data-theme="dark"] .mat {
+  background: linear-gradient(160deg, rgba(255,255,255,.07) 0%, transparent 42%), var(--card);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 1px 0 var(--line-strong), 0 10px 0 -4px rgba(45,212,191,.10), 0 18px 34px rgba(0,0,0,.5); }
+.course-card:hover, .pick:hover, .subj:hover, .mat:hover { --ty: -8px; border-color: var(--accent);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 12px 0 -4px rgba(13,148,136,.2), 0 30px 50px rgba(2,132,199,.22); }
+.course-card.on, .pick.on, .subj.on { border-color: var(--accent); --ty: -4px;
+  box-shadow: 0 0 0 2px var(--accent), 0 10px 0 -3px rgba(13,148,136,.35), 0 24px 44px rgba(13,148,136,.3);
+  background: linear-gradient(160deg, var(--accent-soft), transparent 70%), var(--card); }
+.course-card:active, .pick:active, .subj:active { --ty: -2px; }
+
+/* Icons as glossy 3D tiles */
+.c-icon, .subj .ic { display: inline-grid; place-items: center; border-radius: 16px;
+  background: linear-gradient(145deg, #ffffff, var(--accent-soft));
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.9), 0 5px 0 rgba(13,148,136,.28), 0 12px 18px rgba(15,38,60,.14); }
+[data-theme="dark"] .c-icon, [data-theme="dark"] .subj .ic { background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.03)); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 5px 0 rgba(45,212,191,.25), 0 12px 18px rgba(0,0,0,.45); }
+
+/* 3D press buttons */
+.open, button.open {
+  border-radius: 15px; padding: 13px 16px; border: 0; color: #fff;
+  background: linear-gradient(180deg, #19c3b0 0%, #0d9488 45%, #0284c7 100%);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.4), 0 5px 0 #0b5f73, 0 14px 22px rgba(2,132,199,.3);
+  transition: transform .12s ease, box-shadow .12s ease, filter .2s ease; }
+.open:hover { transform: translateY(-2px); filter: brightness(1.07); box-shadow: inset 0 2px 0 rgba(255,255,255,.4), 0 7px 0 #0b5f73, 0 18px 26px rgba(2,132,199,.34); }
+.open:active { transform: translateY(5px); box-shadow: inset 0 2px 0 rgba(255,255,255,.3), 0 0 0 #0b5f73, 0 4px 8px rgba(2,132,199,.3); }
+
+/* Chips as raised keys */
+.chip { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line-strong);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.55), 0 4px 0 var(--line-strong), 0 8px 14px rgba(15,38,60,.08);
+  transition: transform .12s ease, box-shadow .12s ease, background .2s ease; }
+.chip:hover { transform: translateY(-2px); }
+.chip:active { transform: translateY(4px); box-shadow: 0 0 0 var(--line-strong); }
+.chip.on { box-shadow: inset 0 2px 0 rgba(255,255,255,.4), 0 4px 0 #0b5f73, 0 12px 18px rgba(13,148,136,.3); }
+#papersub { margin-top: -6px; }
+#papersub .chip { font-size: .84rem; padding: 8px 15px; background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+#papersub .chip.on { background: linear-gradient(135deg, #0d9488, #0284c7); color: #fff; }
+
+/* Search: inset (pressed-in) field */
+.search-wrap input { border-radius: 16px; box-shadow: inset 0 3px 6px rgba(15,38,60,.1); transition: box-shadow .2s ease, border-color .2s ease; }
+.search-wrap input:focus { border-color: var(--accent); box-shadow: inset 0 3px 6px rgba(15,38,60,.08), 0 0 0 4px var(--accent-soft); outline: none; }
+
+.mat { position: relative; overflow: hidden; padding: 18px; }
+.mat b { letter-spacing: -0.01em; }
+
+@media (max-width: 640px) {
+  main { padding-left: 14px; padding-right: 14px; }
+  .step { margin: 26px 0 14px; font-size: 1.02rem; }
+  .mat { padding: 16px; }
+}
+@media (hover: none) { .course-card:hover, .pick:hover, .subj:hover, .mat:hover { --ty: 0px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } body::before { display: none; } }
 </style>
 </head>
 <body>
@@ -1033,6 +1120,7 @@ footer .footer-links a:hover, footer .footer-links a:focus-visible { text-decora
   <!-- Step 4: Study Material -->
   <div class="step"><i>4</i><span id="s4">Study material</span></div>
   <div class="row" id="cats" role="tablist" aria-label="Material categories"></div>
+  <div class="row" id="papersub" role="tablist" aria-label="Papers type" style="display:none"></div>
 
   <!-- Upgraded Search Bar -->
   <div class="search-wrap">
@@ -1075,59 +1163,7 @@ footer .footer-links a:hover, footer .footer-links a:focus-visible { text-decora
 <script src="materials.js"></script>
 <script>
 // Rich fallback sample data covering MBBS, Dental (BDS), and BSc Nursing
-const SAMPLE_MATERIALS = [
-  // ---------- MBBS ----------
-  { course:"MBBS", year:"First Year", subject:"Anatomy", category:"Notes", title:"Upper Limb — Brachial Plexus & Nerve Injuries (High Yield)", url:"https://example.com" },
-  { course:"MBBS", year:"First Year", subject:"Anatomy", category:"Papers", title:"Anatomy University Paper 2024 — Paper I & II", url:"https://example.com" },
-  { course:"MBBS", year:"First Year", subject:"Anatomy", category:"Videos", title:"Neuroanatomy Crash Course: Cranial Nerves I–XII", url:"https://example.com" },
-  { course:"MBBS", year:"First Year", subject:"Anatomy", category:"Books", title:"BD Chaurasia Human Anatomy — Quick Reference Guide", url:"https://example.com" },
-  { course:"MBBS", year:"First Year", subject:"Physiology", category:"Notes", title:"Cardiac Cycle & ECG Interpretation Summary", url:"https://example.com" },
-  { course:"MBBS", year:"First Year", subject:"Physiology", category:"Papers", title:"Physiology Prof Exam PYQs (2019–2024)", url:"https://example.com" },
-  { course:"MBBS", year:"First Year", subject:"Biochemistry", category:"Notes", title:"Metabolic Cycles Flowchart (Glycolysis, TCA, Urea)", url:"https://example.com" },
-  { course:"MBBS", year:"Second Year", subject:"Pathology", category:"Notes", title:"General Pathology: Cell Injury, Inflammation & Healing", url:"https://example.com" },
-  { course:"MBBS", year:"Second Year", subject:"Pathology", category:"Papers", title:"Pathology University Question Bank 2024", url:"https://example.com" },
-  { course:"MBBS", year:"Second Year", subject:"Pharmacology", category:"Videos", title:"Autonomic Nervous System (ANS) Drugs — Mnemonics", url:"https://example.com" },
-  { course:"MBBS", year:"Second Year", subject:"Microbiology", category:"Books", title:"Systemic Bacteriology Rapid Revision Handbook", url:"https://example.com" },
-  { course:"MBBS", year:"Third Year Part 1", subject:"Forensic Medicine", category:"Notes", title:"BNS Sections & Toxicology High-Yield Summary", url:"https://example.com" },
-  { course:"MBBS", year:"Third Year Part 1", subject:"Community Medicine", category:"Papers", title:"PSM University Papers & Epidemiology Numericals", url:"https://example.com" },
-  { course:"MBBS", year:"Third Year Part 1", subject:"ENT", category:"Notes", title:"ENT — Ear (Otology) Complete Notes & NEET PG PYQs", url:"https://example.com" },
-  { course:"MBBS", year:"Third Year Part 1", subject:"Ophthalmology", category:"Notes", title:"Cataract, Glaucoma & Red Eye Differential Chart", url:"https://example.com" },
-  { course:"MBBS", year:"Third Year Part 2", subject:"Medicine", category:"Notes", title:"Cardiology & Pulmonology Bedside Case Taking Notes", url:"https://example.com" },
-  { course:"MBBS", year:"Third Year Part 2", subject:"Surgery", category:"Videos", title:"General Surgery Instruments & OSCE Revision", url:"https://example.com" },
-  { course:"MBBS", year:"Third Year Part 2", subject:"OBG", category:"Notes", title:"Obstetrics Normal Labor & High-Risk Pregnancy Guide", url:"https://example.com" },
-  { course:"MBBS", year:"Third Year Part 2", subject:"Pediatrics", category:"Books", title:"National Immunization Schedule & Milestones Chart", url:"https://example.com" },
-
-  // ---------- Dental (BDS) ----------
-  { course:"Dental", year:"First Year", subject:"Dental Anatomy & Histology", category:"Notes", title:"Tooth Morphology, Carving & Enamel Histology Notes", url:"https://example.com" },
-  { course:"Dental", year:"First Year", subject:"Dental Anatomy & Histology", category:"Papers", title:"BDS 1st Year Dental Anatomy PYQs (2019–2024)", url:"https://example.com" },
-  { course:"Dental", year:"First Year", subject:"General Anatomy", category:"Videos", title:"Head & Neck Osteology & Cranial Nerves for BDS", url:"https://example.com" },
-  { course:"Dental", year:"Second Year", subject:"Dental Materials", category:"Notes", title:"Impression Materials, Gypsum & Amalgam Comparison", url:"https://example.com" },
-  { course:"Dental", year:"Second Year", subject:"General Pathology", category:"Papers", title:"BDS 2nd Year Pathology Question Bank", url:"https://example.com" },
-  { course:"Dental", year:"Third Year", subject:"Oral Pathology", category:"Notes", title:"Odontogenic Cysts & Tumors — Quick Revision Chart", url:"https://example.com" },
-  { course:"Dental", year:"Third Year", subject:"General Medicine", category:"Books", title:"Medical Emergencies in Dental Chair Handbook", url:"https://example.com" },
-  { course:"Dental", year:"Final Year", subject:"Prosthodontics", category:"Notes", title:"Complete Denture Steps & Jaw Relation Notes", url:"https://example.com" },
-  { course:"Dental", year:"Final Year", subject:"Oral & Maxillofacial Surgery", category:"Videos", title:"Local Anaesthesia Nerve Blocks & Extraction Forceps", url:"https://example.com" },
-  { course:"Dental", year:"Final Year", subject:"Orthodontics", category:"Notes", title:"Angle's Classification & Cephalometric Analysis", url:"https://example.com" },
-  { course:"Dental", year:"Final Year", subject:"Periodontics", category:"Papers", title:"Final Year Periodontics University Papers", url:"https://example.com" },
-
-  // ---------- BSc Nursing ----------
-  { course:"Nursing", year:"Semester 1", subject:"Applied Anatomy", category:"Notes", title:"Human Body Systems — Diagrammatic Nursing Notes", url:"https://example.com" },
-  { course:"Nursing", year:"Semester 1", subject:"Nursing Foundation I", category:"Notes", title:"Vital Signs, Bed Making & Nursing Process (ADPIE)", url:"https://example.com" },
-  { course:"Nursing", year:"Semester 1", subject:"Nursing Foundation I", category:"Papers", title:"BSc Nursing Sem 1 Foundations PYQs", url:"https://example.com" },
-  { course:"Nursing", year:"Semester 2", subject:"Applied Nutrition & Dietetics", category:"Notes", title:"Balanced Diet, Therapeutic Diets & Deficiency Disorders", url:"https://example.com" },
-  { course:"Nursing", year:"Semester 2", subject:"Nursing Foundation II", category:"Videos", title:"Medication Administration & Sterile Procedures Demo", url:"https://example.com" },
-  { course:"Nursing", year:"Semester 3", subject:"Adult Health Nursing I", category:"Notes", title:"Fluid & Electrolyte Imbalance, Burns & Shock Care", url:"https://example.com" },
-  { course:"Nursing", year:"Semester 3", subject:"Pharmacology I", category:"Videos", title:"Drug Calculations & IV Flow Rate Formulae", url:"https://example.com" },
-  { course:"Nursing", year:"Semester 4", subject:"Adult Health Nursing II", category:"Papers", title:"Adult Health Nursing II University Exam Solved Questions", url:"https://example.com" },
-  { course:"Nursing", year:"Semester 4", subject:"Pathology II & Genetics", category:"Notes", title:"Common Genetic Disorders & Systemic Pathology Basics", url:"https://example.com" },
-  { course:"Nursing", year:"Semester 5", subject:"Child Health Nursing I", category:"Notes", title:"Pediatric Milestones, Neonatal Resuscitation & IMNCI", url:"https://example.com" },
-  { course:"Nursing", year:"Semester 5", subject:"Mental Health Nursing I", category:"Notes", title:"Therapeutic Communication & Psychiatric Drugs", url:"https://example.com" },
-  { course:"Nursing", year:"Semester 6", subject:"Midwifery/OBG Nursing I", category:"Notes", title:"Antenatal Care, Partograph & Normal Labor Guide", url:"https://example.com" },
-  { course:"Nursing", year:"Semester 6", subject:"Nursing Management & Leadership", category:"Papers", title:"Nursing Management Sem 6 Important Questions", url:"https://example.com" },
-  { course:"Nursing", year:"Semester 7", subject:"Community Health Nursing II", category:"Books", title:"National Health Programs & Immunization Guide", url:"https://example.com" },
-  { course:"Nursing", year:"Semester 7", subject:"Nursing Research & Statistics", category:"Videos", title:"Research Design, Sampling & Mean/Median/Mode", url:"https://example.com" },
-  { course:"Nursing", year:"Semester 8", subject:"Internship", category:"Notes", title:"Clinical Rotation Logbook & Competency Checklist", url:"https://example.com" }
-];
+const SAMPLE_MATERIALS = [];   // demo items hata diye gaye; asli data materials.js se aata hai
 
 // Load external window.MATERIALS if present; default missing `course` to "MBBS" for backwards compatibility
 const RAW_MATERIALS = (Array.isArray(window.MATERIALS) && window.MATERIALS.length > 0)
@@ -1276,6 +1312,8 @@ let course = "MBBS";
 let year = Object.keys(COURSES[course].years)[0];
 let subj = COURSES[course].years[year].subs[0];
 let cat = "All";
+let psub = "Previous Year";   // Papers ke andar: "Previous Year" ya "MCQ"
+let mcqSpec = null;           // MCQ me chuna hua specialty (jaise "Neurology")
 let q = "";
 
 const $ = id => document.getElementById(id);
@@ -1325,6 +1363,84 @@ $("themeToggle").addEventListener("click", () => {
 });
 
 /* ============================================================
+   MCQ SPECIALTIES (Papers > MCQ). Naya specialty jodna ho to yahan line add karein.
+   Kisi subject ke liye MCQ chalu karna ho to yahan us subject ka naam add karein.
+   ============================================================ */
+const SPECIALTIES = {
+  "Medicine": [
+    ["Cardiology", "❤️"], ["Endocrinology", "🧪"], ["Rheumatology", "🦴"],
+    ["Neurology", "🧠"], ["Nephrology", "💧"], ["Gastroenterology", "🍽️"],
+    ["Respiratory Medicine", "🫁"], ["Hematology", "🩸"], ["Infectious Diseases", "🦠"]
+  ]
+};
+
+function renderMcq() {
+  const search = q.trim().toLowerCase();
+  const specs = SPECIALTIES[subj] || [];
+  const all = MATERIALS.filter(m => m.course === course && m.year === year && m.subject === subj && m.type === "MCQ");
+  $("clearSearch").classList.toggle("show", q.length > 0);
+  const list = $("list");
+
+  if (!specs.length) {
+    $("resCount").textContent = "0 items";
+    list.replaceChildren(h("div", { class: "empty" },
+      h("div", { class: "empty-icon" }, "✅"),
+      h("b", {}, "MCQs jald aayenge."),
+      h("p", {}, "Abhi Medicine ke topic-wise MCQs available hain. Baaki subjects jald add honge!")
+    ));
+    return;
+  }
+
+  // Level 1: specialty cards
+  if (!mcqSpec) {
+    const cards = specs
+      .filter(([n]) => !search || n.toLowerCase().includes(search))
+      .map(([name, icon], idx) => {
+        const n = all.filter(m => m.specialty === name).length;
+        return h("div", { class: "mat" + (n ? "" : " soon"), "data-cat": "Papers", style: `--i:${idx}` },
+          h("div", { class: "top" },
+            h("span", { class: "cat" }, "✅ MCQ"),
+            h("span", { class: "free-pill" }, n ? "FREE" : "SOON")
+          ),
+          h("b", {}, icon + " " + name),
+          h("small", {}, `${subj} · Topic-wise clinical MCQs`),
+          n ? h("button", { class: "open", type: "button", onclick: () => { mcqSpec = name; q = ""; $("q").value = ""; render(); window.scrollTo({ top: $("cats").offsetTop - 120, behavior: "smooth" }); } },
+                `${n} ${n === 1 ? "topic" : "topics"} `, h("span", { class: "arrow" }, "→"))
+            : h("span", { class: "note-line" }, "Jald aayega")
+        );
+      });
+    $("resCount").textContent = `${cards.length} specialties`;
+    list.replaceChildren(...cards);
+    return;
+  }
+
+  // Level 2: topics inside a specialty
+  const topics = all.filter(m => m.specialty === mcqSpec && (!search || String(m.title || "").toLowerCase().includes(search)));
+  $("resCount").textContent = `${topics.length} ${topics.length === 1 ? "topic" : "topics"}`;
+  list.replaceChildren(
+    h("div", { class: "back-row" },
+      h("button", { class: "chip", type: "button", onclick: () => { mcqSpec = null; q = ""; $("q").value = ""; render(); } }, "← All specialties"),
+      h("span", { class: "ttl" }, `${mcqSpec} — select topic`)
+    ),
+    ...(topics.length ? topics.map((m, idx) => h("div", { class: "mat", "data-cat": "Papers", style: `--i:${idx}` },
+      h("div", { class: "top" },
+        h("span", { class: "cat" }, "✅ MCQ"),
+        h("span", { class: "free-pill" }, "FREE")
+      ),
+      h("b", {}, m.title || "Untitled"),
+      h("small", {}, `${mcqSpec} · ${m.n ? m.n + " " : ""}clinical MCQs · NEET PG style`),
+      String(m.url || "").startsWith("https://")
+        ? h("a", { class: "open", href: m.url }, "Start Quiz ", h("span", { class: "arrow" }, "→"))
+        : ""
+    )) : [h("div", { class: "empty" },
+      h("div", { class: "empty-icon" }, "📭"),
+      h("b", {}, "Is specialty ke topics abhi nahi hain."),
+      h("p", {}, "Jald aayenge. Tab tak dusra specialty try karein!")
+    )])
+  );
+}
+
+/* ============================================================
    RENDER UI (4-STEP FLOW)
    ============================================================ */
 function render() {
@@ -1344,7 +1460,7 @@ function render() {
         course = cKey;
         year = Object.keys(COURSES[course].years)[0];
         subj = COURSES[course].years[year].subs[0];
-        cat = "All";
+        cat = "All"; mcqSpec = null; psub = "Previous Year";
         render();
       }
     },
@@ -1366,7 +1482,7 @@ function render() {
       class: "pick" + (y === year ? " on" : ""),
       "data-n": d.n,
       style: `--i:${idx}`,
-      onclick: () => { year = y; subj = d.subs[0]; cat = "All"; render(); }
+      onclick: () => { year = y; subj = d.subs[0]; cat = "All"; mcqSpec = null; psub = "Previous Year"; render(); }
     },
       h("div", { class: "top" },
         d.tag ? h("span", { class: "pl" }, d.tag) : "",
@@ -1384,7 +1500,7 @@ function render() {
     return h("button", {
       class: "subj" + (s === subj ? " on" : ""),
       style: `--i:${idx}`,
-      onclick: () => { subj = s; cat = "All"; render(); }
+      onclick: () => { subj = s; cat = "All"; mcqSpec = null; psub = "Previous Year"; render(); }
     },
       h("span", { class: "ic" }, SI[s] || "📘"),
       h("span", { class: "n" },
@@ -1402,13 +1518,27 @@ function render() {
       class: "chip" + (c === cat ? " on" : ""),
       role: "tab",
       "aria-selected": String(c === cat),
-      onclick: () => { cat = c; render(); }
+      onclick: () => { cat = c; mcqSpec = null; psub = "Previous Year"; render(); }
     }, (CI[c] ? CI[c] + " " : "✨ ") + c)
   ));
 
-  // Filter materials
+  // Papers ke andar: Previous Year / MCQ
+  const ps = $("papersub");
+  ps.style.display = cat === "Papers" ? "" : "none";
+  ps.replaceChildren(...(cat === "Papers" ? [["Previous Year", "📜"], ["MCQ", "✅"]].map(([name, ic]) =>
+    h("button", {
+      class: "chip" + (psub === name ? " on" : ""),
+      role: "tab",
+      "aria-selected": String(psub === name),
+      onclick: () => { psub = name; mcqSpec = null; render(); }
+    }, ic + " " + name)
+  ) : []));
+  if (cat === "Papers" && psub === "MCQ") { renderMcq(); return; }
+
+  // Filter materials (MCQ topics sirf Papers > MCQ me dikhte hain)
   const search = q.trim().toLowerCase();
   const items = MATERIALS.filter(m =>
+    m.type !== "MCQ" &&
     m.course === course &&
     m.year === year &&
     m.subject === subj &&
@@ -1459,7 +1589,22 @@ $("clearSearch").addEventListener("click", () => {
 });
 
 render();
+
+/* 3D tilt on hover (sirf mouse wale devices par) */
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const SEL = ".course-card, .pick, .subj, .mat";
+  document.addEventListener("pointermove", ev => {
+    const c = ev.target.closest && ev.target.closest(SEL);
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--ry", (((ev.clientX - r.left) / r.width - 0.5) * 9).toFixed(2) + "deg");
+    c.style.setProperty("--rx", ((0.5 - (ev.clientY - r.top) / r.height) * 7).toFixed(2) + "deg");
+  });
+  document.addEventListener("pointerout", ev => {
+    const c = ev.target.closest && ev.target.closest(SEL);
+    if (c && !c.contains(ev.relatedTarget)) { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); }
+  });
+}
 </script>
 </body>
 </html>
-
