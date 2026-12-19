@@ -44,7 +44,7 @@ window.MATERIALS = [
   { year:"Third Year Part 2", subject:"Surgery", category:"Papers",
     title:"Surgery 2021 batch paper-1", url:"https://mededustudyhub.in/Surgery-2021-1.pdf" },
   { year:"Third Year Part 2", subject:"Surgery", category:"Papers",
-    title:"Surgery 2021 batch paper-2", url:"https://mededustudyhub.in/Surgery-2021-2" },
+    title:"Surgery 2021 batch paper-2", url:"https://mededustudyhub.in/Surgery-2021-2.pdf" },
   { year:"Third Year Part 2", subject:"Medicine", category:"Papers",
     title:"Medicine 2021 batch paper-1", url:"https://mededustudyhub.in/Medicine-2021-1.pdf" },
   { year:"Third Year Part 2", subject:"Medicine", category:"Papers",
