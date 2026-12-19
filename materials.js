@@ -53,4 +53,15 @@ window.MATERIALS = [
    title:"OBG 2021 batch paper-1", url:"https://mededustudyhub.in/Obg-2021-1.pdf" },
   { year:"Third Year Part 2", subject:"OBG", category:"Papers",
     title:"OBG 2021 batch paper-2", url:"https://mededustudyhub.in/Obg-2021-2.pdf" },
+   /* ---- Neurology topic-wise clinical MCQs (quiz.html) ---- */
+  { year:"Third Year Part 2", subject:"Medicine", category:"Notes",
+    title:"Neurology - Frontal Lobe: 20 Clinical MCQs (NEET PG)", url:"https://mededustudyhub.in/quiz.html?t=neuro_98_frontal_lobe" },
+  { year:"Third Year Part 2", subject:"Medicine", category:"Notes",
+    title:"Neurology - Praxicons (Apraxia): 20 Clinical MCQs (NEET PG)", url:"https://mededustudyhub.in/quiz.html?t=neuro_99_praxicons" },
+  { year:"Third Year Part 2", subject:"Medicine", category:"Notes",
+    title:"Neurology - Temporal and Occipital Lobe: 20 Clinical MCQs (NEET PG)", url:"https://mededustudyhub.in/quiz.html?t=neuro_100_temporal_occipital_lobe" },
+  { year:"Third Year Part 2", subject:"Medicine", category:"Notes",
+    title:"Neurology - Language v/s Speech: 20 Clinical MCQs (NEET PG)", url:"https://mededustudyhub.in/quiz.html?t=neuro_101_language_vs_speech" },
+  { year:"Third Year Part 2", subject:"Medicine", category:"Notes",
+    title:"Neurology - Memory: 20 Clinical MCQs (NEET PG)", url:"https://mededustudyhub.in/quiz.html?t=neuro_102_memory" },
 ];
