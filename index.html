@@ -593,6 +593,22 @@ main {
 .pick.on .pl { background: rgba(255, 255, 255, 0.22); color: #fff; }
 .pick.on p, .pick.on .ct { color: rgba(255, 255, 255, 0.88); }
 .pick.on::after { opacity: 0.16; }
+/* Course and Semester selected colors match */
+
+.pick.on[data-course="MBBS"] {
+  background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+  box-shadow: var(--shadow-glow);
+}
+
+.pick.on[data-course="Dental"] {
+  background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+  box-shadow: var(--shadow-indigo);
+}
+
+.pick.on[data-course="Nursing"] {
+  background: linear-gradient(135deg, #9333ea 0%, #e11d6a 100%);
+  box-shadow: var(--shadow-violet);
+}
 
 /* ============================================================
    STEP 3: SUBJECT CARDS
@@ -1480,6 +1496,7 @@ function render() {
     const total = d.subs.reduce((n, s) => n + countSubj(course, y, s), 0);
     return h("button", {
       class: "pick" + (y === year ? " on" : ""),
+      "data-course": course,
       "data-n": d.n,
       style: `--i:${idx}`,
       onclick: () => { year = y; subj = d.subs[0]; cat = "All"; mcqSpec = null; psub = "Previous Year"; render(); }
