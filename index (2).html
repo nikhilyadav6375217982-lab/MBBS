@@ -1,0 +1,1464 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedEdu Study Hub — MBBS, Dental (BDS) & BSc Nursing</title>
+<meta name="description" content="Multi-course medical study hub for MBBS, Dental (BDS), and BSc Nursing — papers, videos, books and notes organized by course, year and subject.">
+
+<!-- Modern Google Fonts: Plus Jakarta Sans & Inter -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   DESIGN TOKENS — LIGHT & DARK THEMES
+   ============================================================ */
+:root {
+  --bg: #f0f6fb;
+  --bg-mesh-1: rgba(13, 148, 136, 0.08);
+  --bg-mesh-2: rgba(2, 132, 199, 0.09);
+  --card: #ffffff;
+  --card-glass: rgba(255, 255, 255, 0.78);
+  --text: #0f2130;
+  --muted: #586f82;
+  --accent: #0d9488;
+  --accent-2: #0284c7;
+  --accent-soft: #e0f5f2;
+  --accent-text: #ffffff;
+  --rose-1: #e11d6a;
+  --rose-2: #be185d;
+  --line: rgba(15, 33, 48, 0.09);
+  --line-strong: rgba(15, 33, 48, 0.16);
+  --shadow-sm: 0 2px 10px rgba(15, 38, 60, 0.05);
+  --shadow-md: 0 10px 30px rgba(15, 38, 60, 0.09);
+  --shadow-glow: 0 14px 34px rgba(13, 148, 136, 0.24);
+  --shadow-indigo: 0 14px 34px rgba(79, 70, 229, 0.26);
+  --shadow-violet: 0 14px 34px rgba(147, 51, 234, 0.26);
+  --shadow-rose: 0 14px 32px rgba(225, 29, 106, 0.26);
+  --radius-xl: 24px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --cat-papers-bg: #eef2ff; --cat-papers-fg: #4338ca; --cat-papers-bar: #6366f1;
+  --cat-videos-bg: #fff1f2; --cat-videos-fg: #be123c; --cat-videos-bar: #f43f5e;
+  --cat-books-bg:  #fffbeb; --cat-books-fg:  #b45309; --cat-books-bar:  #f59e0b;
+  --cat-notes-bg:  #ecfdf5; --cat-notes-fg:  #047857; --cat-notes-bar:  #10b981;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #08111a;
+  --bg-mesh-1: rgba(45, 212, 191, 0.11);
+  --bg-mesh-2: rgba(56, 189, 248, 0.10);
+  --card: #101e2c;
+  --card-glass: rgba(14, 27, 40, 0.78);
+  --text: #e8f1f8;
+  --muted: #8ea5b8;
+  --accent: #2dd4bf;
+  --accent-2: #38bdf8;
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --accent-text: #041d1a;
+  --line: rgba(148, 184, 214, 0.13);
+  --line-strong: rgba(148, 184, 214, 0.24);
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 14px 36px rgba(45, 212, 191, 0.18);
+  --shadow-indigo: 0 14px 36px rgba(99, 102, 241, 0.24);
+  --shadow-violet: 0 14px 36px rgba(192, 132, 252, 0.22);
+  --shadow-rose: 0 14px 36px rgba(225, 29, 106, 0.28);
+  --cat-papers-bg: rgba(99, 102, 241, 0.16); --cat-papers-fg: #a5b4fc; --cat-papers-bar: #818cf8;
+  --cat-videos-bg: rgba(244, 63, 94, 0.16);  --cat-videos-fg: #fda4af; --cat-videos-bar: #fb7185;
+  --cat-books-bg:  rgba(245, 158, 11, 0.16); --cat-books-fg:  #fcd34d; --cat-books-bar:  #fbbf24;
+  --cat-notes-bg:  rgba(16, 185, 129, 0.16); --cat-notes-fg:  #6ee7b7; --cat-notes-bar:  #34d399;
+  color-scheme: dark;
+}
+
+/* ============================================================
+   BASE & AMBIENT BACKGROUND
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(at 0% 0%, var(--bg-mesh-1) 0px, transparent 52%),
+    radial-gradient(at 100% 10%, var(--bg-mesh-2) 0px, transparent 48%),
+    radial-gradient(at 50% 100%, var(--bg-mesh-1) 0px, transparent 55%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-display {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+}
+
+/* ============================================================
+   STICKY GLASSMORPHIC HEADER
+   ============================================================ */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--card-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.topbar-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Custom Animated SVG Logo Badge */
+.logo-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(13, 148, 136, 0.32);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+.logo-badge::after {
+  content: "";
+  position: absolute;
+  inset: -60% -60%;
+  background: linear-gradient(120deg, transparent 35%, rgba(255,255,255,0.38) 50%, transparent 65%);
+  transform: translateX(-100%) rotate(15deg);
+  animation: logoSheen 6s ease-in-out infinite;
+}
+.brand:hover .logo-badge {
+  transform: rotate(-6deg) scale(1.07);
+  box-shadow: 0 12px 26px rgba(2, 132, 199, 0.42);
+}
+
+.ecg-line {
+  stroke-dasharray: 64;
+  stroke-dashoffset: 64;
+  animation: ecgPulse 2.8s ease-in-out infinite;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.brand-text .tag {
+  margin: 2px 0 0;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stats-pill {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.stats-pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+  animation: liveDot 2s infinite;
+}
+@media (min-width: 640px) {
+  .stats-pill { display: inline-flex; }
+}
+
+.theme-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.theme-btn:hover {
+  transform: translateY(-1px) rotate(12deg);
+  border-color: var(--accent);
+}
+.theme-btn:active { transform: scale(0.94); }
+
+/* ============================================================
+   MAIN CONTAINER & HERO CARD
+   ============================================================ */
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px 18px 64px;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  padding: 28px 24px;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #0b5d69 0%, #0d9488 48%, #0284c7 100%);
+  color: #ffffff;
+  box-shadow: var(--shadow-glow);
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (min-width: 640px) {
+  .hero { padding: 34px 36px; }
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom right, rgba(0,0,0,0.6), transparent 80%);
+  pointer-events: none;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  pointer-events: none;
+  animation: floatOrb 9s ease-in-out infinite;
+}
+.hero-orb.o1 {
+  width: 210px; height: 210px;
+  right: -45px; top: -65px;
+  background: radial-gradient(circle, rgba(255,255,255,0.22), transparent 70%);
+}
+.hero-orb.o2 {
+  width: 160px; height: 160px;
+  right: 120px; bottom: -75px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.36), transparent 70%);
+  animation-delay: -4s;
+}
+
+.hero-content { position: relative; z-index: 2; max-width: 660px; }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  backdrop-filter: blur(6px);
+}
+.hero h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.5rem, 3.8vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.hero p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 560px;
+}
+
+/* ============================================================
+   STEP HEADERS WITH PROGRESS LINE
+   ============================================================ */
+.step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 30px 0 14px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  color: var(--accent-2);
+  text-transform: uppercase;
+}
+.step i {
+  font-style: normal;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0d9488, #0284c7);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
+  flex-shrink: 0;
+  position: relative;
+}
+.step::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--line-strong), transparent);
+}
+
+/* ============================================================
+   GRIDS
+   ============================================================ */
+.grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 580px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+}
+.grid-courses {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 720px) {
+  .grid-courses { grid-template-columns: repeat(3, 1fr); }
+}
+.grid-subjects {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 580px) {
+  .grid-subjects { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 840px) {
+  .grid-subjects { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ============================================================
+   STEP 1: COURSE CARDS
+   ============================================================ */
+.course-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 168px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  font: inherit;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease,
+              border-color 0.3s ease;
+  animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+.course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--line-strong);
+}
+.course-card:active { transform: translateY(-1px) scale(0.99); }
+
+.course-card .c-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.course-card .c-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  font-size: 1.55rem;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.course-card:hover .c-icon {
+  transform: scale(1.1) rotate(-5deg);
+}
+.course-card .c-pill {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.course-card h3 {
+  margin: 6px 0 0;
+  font-size: 1.38rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.course-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+.course-card .c-stats {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.course-card.on {
+  color: #ffffff;
+  border-color: transparent;
+}
+.course-card.on::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.16) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: cardShimmer 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+.course-card.on[data-course="MBBS"] {
+  background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+  box-shadow: var(--shadow-glow);
+}
+.course-card.on[data-course="Dental"] {
+  background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+  box-shadow: var(--shadow-indigo);
+}
+.course-card.on[data-course="Nursing"] {
+  background: linear-gradient(135deg, #9333ea 0%, #e11d6a 100%);
+  box-shadow: var(--shadow-violet);
+}
+.course-card.on .c-icon { background: rgba(255, 255, 255, 0.22); }
+.course-card.on .c-pill { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+.course-card.on p,
+.course-card.on .c-stats { color: rgba(255, 255, 255, 0.9); }
+
+/* ============================================================
+   STEP 2: YEAR CARDS
+   ============================================================ */
+.pick {
+  position: relative;
+  overflow: hidden;
+  min-height: 158px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  font: inherit;
+  width: 100%;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease,
+              border-color 0.3s ease;
+  animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+.pick:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(13, 148, 136, 0.35);
+}
+.pick:active { transform: translateY(-1px) scale(0.99); }
+
+.pick::after {
+  content: attr(data-n);
+  position: absolute;
+  right: 16px;
+  bottom: -24px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 7.4rem;
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0.06;
+  pointer-events: none;
+  transition: transform 0.4s ease, opacity 0.3s ease;
+}
+.pick:hover::after {
+  transform: translateY(-6px) scale(1.05);
+  opacity: 0.1;
+}
+
+.pick .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+}
+.pick .pl {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.72rem;
+}
+.pick .ct {
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+.pick h3 {
+  margin: 22px 0 6px;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.pick p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  max-width: 88%;
+}
+
+.pick.on {
+  background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: var(--shadow-glow);
+}
+.pick.on::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.16) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: cardShimmer 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+.pick.on .pl { background: rgba(255, 255, 255, 0.22); color: #fff; }
+.pick.on p, .pick.on .ct { color: rgba(255, 255, 255, 0.88); }
+.pick.on::after { opacity: 0.16; }
+
+/* ============================================================
+   STEP 3: SUBJECT CARDS
+   ============================================================ */
+.subj {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  width: 100%;
+  text-align: left;
+  color: var(--text);
+  font: inherit;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s ease,
+              border-color 0.28s ease;
+  animation: fadeUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+.subj:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(225, 29, 106, 0.3);
+}
+.subj:active { transform: scale(0.98); }
+
+.subj .ic {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  flex: none;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.subj:hover .ic { transform: scale(1.12) rotate(-4deg); }
+.subj .n { flex: 1; min-width: 0; }
+.subj b {
+  display: block;
+  font-weight: 700;
+  font-size: 0.96rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.subj small { color: var(--muted); font-size: 0.8rem; font-weight: 500; }
+
+.badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+}
+.badge.ready {
+  animation: subtlePulse 3s ease-in-out infinite;
+}
+.badge.soon {
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.subj.on {
+  background: linear-gradient(135deg, var(--rose-1), var(--rose-2));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: var(--shadow-rose);
+}
+.subj.on .ic { background: rgba(255, 255, 255, 0.22); }
+.subj.on small { color: rgba(255, 255, 255, 0.88); }
+.subj.on .badge { background: #fff; color: var(--rose-2); animation: none; }
+
+/* ============================================================
+   STEP 4: FILTER CHIPS & SEARCH BAR
+   ============================================================ */
+.row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0 14px;
+  scrollbar-width: none;
+}
+.row::-webkit-scrollbar { display: none; }
+
+.chip {
+  flex: none;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+.chip.on {
+  background: linear-gradient(135deg, #0d9488, #0284c7);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 8px 18px rgba(13, 148, 136, 0.28);
+}
+
+.search-wrap {
+  position: relative;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+}
+.search-icon {
+  position: absolute;
+  left: 16px;
+  color: var(--muted);
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+.search-wrap input {
+  width: 100%;
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 13px 115px 13px 44px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.search-wrap input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.16);
+}
+.search-meta {
+  position: absolute;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.res-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--bg);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.clear-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: none;
+  place-items: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.clear-btn.show { display: grid; }
+.clear-btn:hover { background: var(--line-strong); transform: scale(1.08); }
+
+/* ============================================================
+   MATERIAL CARDS
+   ============================================================ */
+.mat {
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s ease,
+              border-color 0.28s ease;
+  animation: fadeUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 50ms);
+}
+.mat::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--bar, var(--accent));
+}
+.mat:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--line-strong);
+}
+
+.mat[data-cat="Papers"] { --bar: var(--cat-papers-bar); --cbg: var(--cat-papers-bg); --cfg: var(--cat-papers-fg); }
+.mat[data-cat="Videos"] { --bar: var(--cat-videos-bar); --cbg: var(--cat-videos-bg); --cfg: var(--cat-videos-fg); }
+.mat[data-cat="Books"]  { --bar: var(--cat-books-bar);  --cbg: var(--cat-books-bg);  --cfg: var(--cat-books-fg); }
+.mat[data-cat="Notes"]  { --bar: var(--cat-notes-bar);  --cbg: var(--cat-notes-bg);  --cfg: var(--cat-notes-fg); }
+
+.mat .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.mat .cat {
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: var(--cbg, var(--accent-soft));
+  color: var(--cfg, var(--accent));
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+.mat .free-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #047857;
+  background: #d1fae5;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+[data-theme="dark"] .mat .free-pill {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+}
+.mat b {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.mat small {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.open {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #0d9488, #0284c7);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 12px 16px;
+  border-radius: 13px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.24);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+.open:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(2, 132, 199, 0.34);
+  filter: brightness(1.06);
+}
+.open .arrow {
+  display: inline-block;
+  transition: transform 0.22s ease;
+}
+.open:hover .arrow {
+  transform: translate(3px, -3px);
+}
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+.empty {
+  grid-column: 1 / -1;
+  background: var(--card);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-xl);
+  text-align: center;
+  padding: 46px 20px;
+  animation: fadeUp 0.35s ease both;
+}
+.empty-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 20px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 1.9rem;
+}
+.empty b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+.empty p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px 18px 36px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+footer .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-bottom: 12px; }
+footer .footer-links a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.85rem; }
+footer .footer-links a:hover, footer .footer-links a:focus-visible { text-decoration: underline; }
+
+/* ============================================================
+   KEYFRAMES & REDUCED MOTION
+   ============================================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes ecgPulse {
+  0%   { stroke-dashoffset: 64; opacity: 0.4; }
+  45%  { stroke-dashoffset: 0;  opacity: 1; }
+  80%  { stroke-dashoffset: 0;  opacity: 1; }
+  100% { stroke-dashoffset: -64; opacity: 0.4; }
+}
+@keyframes logoSheen {
+  0%, 70% { transform: translateX(-110%) rotate(15deg); }
+  100%    { transform: translateX(130%) rotate(15deg); }
+}
+@keyframes cardShimmer {
+  0%, 65% { transform: translateX(-100%); }
+  100%    { transform: translateX(100%); }
+}
+@keyframes floatOrb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(-12px, 14px) scale(1.06); }
+}
+@keyframes liveDot {
+  0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  70%  { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+@keyframes subtlePulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.045); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Sticky Glassmorphic Header -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#" class="brand" aria-label="MedEdu Study Hub Home">
+      <!-- Custom Animated SVG Logo: Open Book + Glowing ECG Pulse -->
+      <div class="logo-badge" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 9.5C4 8.395 4.895 7.5 6 7.5H11C12.657 7.5 14 8.843 14 10.5V21.5C14 20.12 12.88 19 11.5 19H6C4.895 19 4 18.105 4 17V9.5Z"
+                fill="rgba(255,255,255,0.2)" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M24 9.5C24 8.395 23.105 7.5 22 7.5H17C15.343 7.5 14 8.843 14 10.5V21.5C14 20.12 15.12 19 16.5 19H22C23.105 19 24 18.105 24 17V9.5Z"
+                fill="rgba(255,255,255,0.2)" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
+          <path class="ecg-line" d="M2.5 13.5H8L10.3 9.2L13.5 17.5L16.5 11.2L18.4 13.5H25.5"
+                stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>MedEdu Study Hub</h1>
+        <p class="tag">MBBS · Dental (BDS) · BSc Nursing</p>
+      </div>
+    </a>
+
+    <div class="header-actions">
+      <div class="stats-pill" id="statsPill">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="statsText">3 courses</span>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle Light/Dark Theme" title="Switch Theme">
+        <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero Welcome Card -->
+  <section class="hero" aria-label="Welcome">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-orb o1" aria-hidden="true"></div>
+    <div class="hero-orb o2" aria-hidden="true"></div>
+    <div class="hero-content">
+      <span class="hero-badge">🩺 All-in-One Healthcare Resource</span>
+      <h2>Smart Study Hub for MBBS, Dental & Nursing.</h2>
+      <p>Previous year university papers, high-yield video lectures, standard textbooks, and quick revision notes — sab kuch course aur year ke hisaab se ek jagah, bilkul free.</p>
+    </div>
+  </section>
+
+  <!-- Step 1: Select Course -->
+  <div class="step"><i>1</i><span>Select your course</span></div>
+  <div class="grid grid-courses" id="courses"></div>
+
+  <!-- Step 2: Select Year -->
+  <div class="step"><i>2</i><span id="s2">Select your year</span></div>
+  <div class="grid" id="years"></div>
+
+  <!-- Step 3: Select Subject -->
+  <div class="step"><i>3</i><span id="s3">Select subject</span></div>
+  <div class="grid grid-subjects" id="subjects"></div>
+
+  <!-- Step 4: Study Material -->
+  <div class="step"><i>4</i><span id="s4">Study material</span></div>
+  <div class="row" id="cats" role="tablist" aria-label="Material categories"></div>
+
+  <!-- Upgraded Search Bar -->
+  <div class="search-wrap">
+    <span class="search-icon" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+      </svg>
+    </span>
+    <input type="text" id="q" placeholder="Search karein…" aria-label="Search study material">
+    <div class="search-meta">
+      <span class="res-count" id="resCount">0 items</span>
+      <button type="button" class="clear-btn" id="clearSearch" aria-label="Clear search">×</button>
+    </div>
+  </div>
+
+  <!-- Material List Grid -->
+  <div class="grid" id="list"></div>
+</main>
+
+<footer>
+  <nav class="footer-links" aria-label="Site information">
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="disclaimer.html">Disclaimer</a>
+  </nav>
+  <div>Made with ❤️ for MBBS, Dental (BDS) &amp; BSc Nursing students · Keep studying 🩺</div>
+  <div style="margin-top:6px">© 2026 MedEdu Study Hub · For educational use only, not medical advice.</div>
+</footer>
+
+<!--
+  ============================================================
+  EXTERNAL MATERIALS.JS LINKING:
+  Apne folder me materials.js rakh kar use karein.
+  Har item me { course, year, subject, category, title, url }
+  de sakte hain. Agar course na diya ho to default "MBBS" maana jayega!
+  ============================================================
+-->
+<script src="materials.js"></script>
+<script>
+// Rich fallback sample data covering MBBS, Dental (BDS), and BSc Nursing
+const SAMPLE_MATERIALS = [
+  // ---------- MBBS ----------
+  { course:"MBBS", year:"First Year", subject:"Anatomy", category:"Notes", title:"Upper Limb — Brachial Plexus & Nerve Injuries (High Yield)", url:"https://example.com" },
+  { course:"MBBS", year:"First Year", subject:"Anatomy", category:"Papers", title:"Anatomy University Paper 2024 — Paper I & II", url:"https://example.com" },
+  { course:"MBBS", year:"First Year", subject:"Anatomy", category:"Videos", title:"Neuroanatomy Crash Course: Cranial Nerves I–XII", url:"https://example.com" },
+  { course:"MBBS", year:"First Year", subject:"Anatomy", category:"Books", title:"BD Chaurasia Human Anatomy — Quick Reference Guide", url:"https://example.com" },
+  { course:"MBBS", year:"First Year", subject:"Physiology", category:"Notes", title:"Cardiac Cycle & ECG Interpretation Summary", url:"https://example.com" },
+  { course:"MBBS", year:"First Year", subject:"Physiology", category:"Papers", title:"Physiology Prof Exam PYQs (2019–2024)", url:"https://example.com" },
+  { course:"MBBS", year:"First Year", subject:"Biochemistry", category:"Notes", title:"Metabolic Cycles Flowchart (Glycolysis, TCA, Urea)", url:"https://example.com" },
+  { course:"MBBS", year:"Second Year", subject:"Pathology", category:"Notes", title:"General Pathology: Cell Injury, Inflammation & Healing", url:"https://example.com" },
+  { course:"MBBS", year:"Second Year", subject:"Pathology", category:"Papers", title:"Pathology University Question Bank 2024", url:"https://example.com" },
+  { course:"MBBS", year:"Second Year", subject:"Pharmacology", category:"Videos", title:"Autonomic Nervous System (ANS) Drugs — Mnemonics", url:"https://example.com" },
+  { course:"MBBS", year:"Second Year", subject:"Microbiology", category:"Books", title:"Systemic Bacteriology Rapid Revision Handbook", url:"https://example.com" },
+  { course:"MBBS", year:"Third Year Part 1", subject:"Forensic Medicine", category:"Notes", title:"BNS Sections & Toxicology High-Yield Summary", url:"https://example.com" },
+  { course:"MBBS", year:"Third Year Part 1", subject:"Community Medicine", category:"Papers", title:"PSM University Papers & Epidemiology Numericals", url:"https://example.com" },
+  { course:"MBBS", year:"Third Year Part 1", subject:"ENT", category:"Notes", title:"ENT — Ear (Otology) Complete Notes & NEET PG PYQs", url:"https://example.com" },
+  { course:"MBBS", year:"Third Year Part 1", subject:"Ophthalmology", category:"Notes", title:"Cataract, Glaucoma & Red Eye Differential Chart", url:"https://example.com" },
+  { course:"MBBS", year:"Third Year Part 2", subject:"Medicine", category:"Notes", title:"Cardiology & Pulmonology Bedside Case Taking Notes", url:"https://example.com" },
+  { course:"MBBS", year:"Third Year Part 2", subject:"Surgery", category:"Videos", title:"General Surgery Instruments & OSCE Revision", url:"https://example.com" },
+  { course:"MBBS", year:"Third Year Part 2", subject:"OBG", category:"Notes", title:"Obstetrics Normal Labor & High-Risk Pregnancy Guide", url:"https://example.com" },
+  { course:"MBBS", year:"Third Year Part 2", subject:"Pediatrics", category:"Books", title:"National Immunization Schedule & Milestones Chart", url:"https://example.com" },
+
+  // ---------- Dental (BDS) ----------
+  { course:"Dental", year:"First Year", subject:"Dental Anatomy & Histology", category:"Notes", title:"Tooth Morphology, Carving & Enamel Histology Notes", url:"https://example.com" },
+  { course:"Dental", year:"First Year", subject:"Dental Anatomy & Histology", category:"Papers", title:"BDS 1st Year Dental Anatomy PYQs (2019–2024)", url:"https://example.com" },
+  { course:"Dental", year:"First Year", subject:"General Anatomy", category:"Videos", title:"Head & Neck Osteology & Cranial Nerves for BDS", url:"https://example.com" },
+  { course:"Dental", year:"Second Year", subject:"Dental Materials", category:"Notes", title:"Impression Materials, Gypsum & Amalgam Comparison", url:"https://example.com" },
+  { course:"Dental", year:"Second Year", subject:"General Pathology", category:"Papers", title:"BDS 2nd Year Pathology Question Bank", url:"https://example.com" },
+  { course:"Dental", year:"Third Year", subject:"Oral Pathology", category:"Notes", title:"Odontogenic Cysts & Tumors — Quick Revision Chart", url:"https://example.com" },
+  { course:"Dental", year:"Third Year", subject:"General Medicine", category:"Books", title:"Medical Emergencies in Dental Chair Handbook", url:"https://example.com" },
+  { course:"Dental", year:"Final Year", subject:"Prosthodontics", category:"Notes", title:"Complete Denture Steps & Jaw Relation Notes", url:"https://example.com" },
+  { course:"Dental", year:"Final Year", subject:"Oral & Maxillofacial Surgery", category:"Videos", title:"Local Anaesthesia Nerve Blocks & Extraction Forceps", url:"https://example.com" },
+  { course:"Dental", year:"Final Year", subject:"Orthodontics", category:"Notes", title:"Angle's Classification & Cephalometric Analysis", url:"https://example.com" },
+  { course:"Dental", year:"Final Year", subject:"Periodontics", category:"Papers", title:"Final Year Periodontics University Papers", url:"https://example.com" },
+
+  // ---------- BSc Nursing ----------
+  { course:"Nursing", year:"Semester 1", subject:"Applied Anatomy", category:"Notes", title:"Human Body Systems — Diagrammatic Nursing Notes", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 1", subject:"Nursing Foundation I", category:"Notes", title:"Vital Signs, Bed Making & Nursing Process (ADPIE)", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 1", subject:"Nursing Foundation I", category:"Papers", title:"BSc Nursing Sem 1 Foundations PYQs", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 2", subject:"Applied Nutrition & Dietetics", category:"Notes", title:"Balanced Diet, Therapeutic Diets & Deficiency Disorders", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 2", subject:"Nursing Foundation II", category:"Videos", title:"Medication Administration & Sterile Procedures Demo", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 3", subject:"Adult Health Nursing I", category:"Notes", title:"Fluid & Electrolyte Imbalance, Burns & Shock Care", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 3", subject:"Pharmacology I", category:"Videos", title:"Drug Calculations & IV Flow Rate Formulae", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 4", subject:"Adult Health Nursing II", category:"Papers", title:"Adult Health Nursing II University Exam Solved Questions", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 4", subject:"Pathology II & Genetics", category:"Notes", title:"Common Genetic Disorders & Systemic Pathology Basics", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 5", subject:"Child Health Nursing I", category:"Notes", title:"Pediatric Milestones, Neonatal Resuscitation & IMNCI", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 5", subject:"Mental Health Nursing I", category:"Notes", title:"Therapeutic Communication & Psychiatric Drugs", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 6", subject:"Midwifery/OBG Nursing I", category:"Notes", title:"Antenatal Care, Partograph & Normal Labor Guide", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 6", subject:"Nursing Management & Leadership", category:"Papers", title:"Nursing Management Sem 6 Important Questions", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 7", subject:"Community Health Nursing II", category:"Books", title:"National Health Programs & Immunization Guide", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 7", subject:"Nursing Research & Statistics", category:"Videos", title:"Research Design, Sampling & Mean/Median/Mode", url:"https://example.com" },
+  { course:"Nursing", year:"Semester 8", subject:"Internship", category:"Notes", title:"Clinical Rotation Logbook & Competency Checklist", url:"https://example.com" }
+];
+
+// Load external window.MATERIALS if present; default missing `course` to "MBBS" for backwards compatibility
+const RAW_MATERIALS = (Array.isArray(window.MATERIALS) && window.MATERIALS.length > 0)
+  ? window.MATERIALS
+  : SAMPLE_MATERIALS;
+
+const MATERIALS = RAW_MATERIALS.map(m => ({
+  ...m,
+  course: m.course || "MBBS"
+}));
+
+const COURSES = {
+  "MBBS": {
+    icon: "🩺",
+    pill: "5.5 Years",
+    title: "MBBS",
+    desc: "Pre-clinical, Para-clinical & Final Prof — complete university & NEET PG resources.",
+    years: {
+      "First Year": {
+        n: "1", tag: "Pre-clinical", title: "First Prof",
+        desc: "Anatomy, Physiology, Biochemistry",
+        subs: ["Anatomy", "Physiology", "Biochemistry"]
+      },
+      "Second Year": {
+        n: "2", tag: "Para-clinical", title: "Second Prof",
+        desc: "Pathology, Pharmacology, Microbiology",
+        subs: ["Pathology", "Pharmacology", "Microbiology"]
+      },
+      "Third Year Part 1": {
+        n: "3", tag: "Clinical Part I", title: "Third Prof Part 1",
+        desc: "Forensic Medicine, Community Medicine, ENT, Ophthalmology",
+        subs: ["Forensic Medicine", "Community Medicine", "ENT", "Ophthalmology"]
+      },
+      "Third Year Part 2": {
+        n: "3", tag: "Final Prof", title: "Third Prof Part 2",
+        desc: "Medicine, Surgery, OBG, Pediatrics, Orthopaedics, Psychiatry, Dermatology, Radiology, Anaesthesiology",
+        subs: ["Medicine", "Surgery", "OBG", "Pediatrics", "Orthopaedics", "Psychiatry", "Dermatology", "Radiology", "Anaesthesiology"]
+      }
+    }
+  },
+  "Dental": {
+    icon: "🦷",
+    pill: "4+1 Years",
+    title: "Dental (BDS)",
+    desc: "Dental Anatomy, Oral Pathology, Prosthodontics, Oral Surgery, Orthodontics & more.",
+    years: {
+      "First Year": {
+        n: "1", tag: "Basic Sciences", title: "First Year BDS",
+        desc: "General Anatomy, Physiology & Biochemistry, Dental Anatomy & Histology",
+        subs: ["General Anatomy", "General Physiology & Biochemistry", "Dental Anatomy & Histology"]
+      },
+      "Second Year": {
+        n: "2", tag: "Para-clinical", title: "Second Year BDS",
+        desc: "General Pathology, Microbiology, Pharmacology, Dental Materials",
+        subs: ["General Pathology", "Microbiology", "General Pharmacology", "Dental Materials"]
+      },
+      "Third Year": {
+        n: "3", tag: "Clinical Basics", title: "Third Year BDS",
+        desc: "Oral Pathology, General Medicine, General Surgery",
+        subs: ["Oral Pathology", "General Medicine", "General Surgery"]
+      },
+      "Final Year": {
+        n: "4", tag: "Final Year", title: "Final Year BDS",
+        desc: "Prosthodontics, Oral Surgery, Orthodontics, Periodontics, Endodontics, Oral Medicine, Pedodontics, Public Health Dentistry",
+        subs: ["Prosthodontics", "Oral & Maxillofacial Surgery", "Orthodontics", "Periodontics", "Conservative & Endodontics", "Oral Medicine & Radiology", "Pedodontics", "Public Health Dentistry"]
+      }
+    }
+  },
+  "Nursing": {
+    icon: "👩‍⚕️",
+    pill: "8 Semesters",
+    unit: "semester",
+    unitPlural: "semesters",
+    title: "BSc Nursing",
+    desc: "INC Revised Syllabus — Semester 1 to 8: Foundations, Adult Health, Child Health, Mental Health, OBG & Internship.",
+    years: {
+      "Semester 1": {
+        n: "1", tag: "Year 1 · Sem 1", title: "Semester 1",
+        desc: "Applied Anatomy, Applied Physiology, Applied Sociology, Applied Psychology, Nursing Foundation I",
+        subs: ["Applied Anatomy", "Applied Physiology", "Applied Sociology", "Applied Psychology", "Nursing Foundation I"]
+      },
+      "Semester 2": {
+        n: "2", tag: "Year 1 · Sem 2", title: "Semester 2",
+        desc: "Applied Biochemistry, Applied Nutrition & Dietetics, Nursing Foundation II, Health/Nursing Informatics & Technology",
+        subs: ["Applied Biochemistry", "Applied Nutrition & Dietetics", "Nursing Foundation II", "Health/Nursing Informatics & Technology"]
+      },
+      "Semester 3": {
+        n: "3", tag: "Year 2 · Sem 3", title: "Semester 3",
+        desc: "Applied Microbiology & Infection Control, Pharmacology I, Pathology I, Adult Health Nursing I",
+        subs: ["Applied Microbiology & Infection Control", "Pharmacology I", "Pathology I", "Adult Health Nursing I"]
+      },
+      "Semester 4": {
+        n: "4", tag: "Year 2 · Sem 4", title: "Semester 4",
+        desc: "Pharmacology II, Pathology II & Genetics, Adult Health Nursing II, Professionalism, Professional Values & Ethics",
+        subs: ["Pharmacology II", "Pathology II & Genetics", "Adult Health Nursing II", "Professionalism, Professional Values & Ethics"]
+      },
+      "Semester 5": {
+        n: "5", tag: "Year 3 · Sem 5", title: "Semester 5",
+        desc: "Child Health Nursing I, Mental Health Nursing I, Community Health Nursing I, Educational Technology, Forensic Nursing",
+        subs: ["Child Health Nursing I", "Mental Health Nursing I", "Community Health Nursing I", "Educational Technology/Nursing Education", "Introduction to Forensic Nursing & Indian Laws"]
+      },
+      "Semester 6": {
+        n: "6", tag: "Year 3 · Sem 6", title: "Semester 6",
+        desc: "Child Health Nursing II, Mental Health Nursing II, Nursing Management & Leadership, Midwifery/OBG Nursing I",
+        subs: ["Child Health Nursing II", "Mental Health Nursing II", "Nursing Management & Leadership", "Midwifery/OBG Nursing I"]
+      },
+      "Semester 7": {
+        n: "7", tag: "Year 4 · Sem 7", title: "Semester 7",
+        desc: "Community Health Nursing II, Nursing Research & Statistics, Midwifery/OBG Nursing II",
+        subs: ["Community Health Nursing II", "Nursing Research & Statistics", "Midwifery/OBG Nursing II"]
+      },
+      "Semester 8": {
+        n: "8", tag: "Year 4 · Sem 8", title: "Semester 8",
+        desc: "Internship (Clinical Practice — Community Health, Adult Health, Child Health, Mental Health, Midwifery/OBG)",
+        subs: ["Internship"]
+      }
+    }
+  }
+};
+
+const SI = {
+  // MBBS
+  "Anatomy": "🦴", "Physiology": "❤️", "Biochemistry": "⚡",
+  "Pathology": "🔬", "Pharmacology": "💊", "Microbiology": "🦠",
+  "Forensic Medicine": "⚖️", "Community Medicine": "🏘️", "ENT": "👂", "Ophthalmology": "👁️",
+  "Medicine": "🩺", "Surgery": "✂️", "OBG": "🤰", "Pediatrics": "🧒",
+  "Orthopaedics": "🦿", "Psychiatry": "🧠", "Dermatology": "🧴", "Radiology": "🩻", "Anaesthesiology": "😴",
+  // Dental (BDS)
+  // BSc Nursing (INC Revised Syllabus — Sem 1 to 8)
+  "Applied Anatomy": "🦴", "Applied Physiology": "❤️", "Applied Sociology": "👥", "Applied Psychology": "🧠",
+  "Nursing Foundation I": "🏥", "Applied Biochemistry": "⚡", "Applied Nutrition & Dietetics": "🥗",
+  "Nursing Foundation II": "🩺", "Health/Nursing Informatics & Technology": "💻",
+  "Applied Microbiology & Infection Control": "🦠", "Pharmacology I": "💊", "Pathology I": "🔬",
+  "Adult Health Nursing I": "⚕️", "Pharmacology II": "💉", "Pathology II & Genetics": "🧬",
+  "Adult Health Nursing II": "🩺", "Professionalism, Professional Values & Ethics": "🤝",
+  "Child Health Nursing I": "👶", "Mental Health Nursing I": "🧘", "Community Health Nursing I": "🏘️",
+  "Educational Technology/Nursing Education": "🎓", "Introduction to Forensic Nursing & Indian Laws": "⚖️",
+  "Child Health Nursing II": "🧒", "Mental Health Nursing II": "🧠", "Nursing Management & Leadership": "📋",
+  "Midwifery/OBG Nursing I": "🤰", "Community Health Nursing II": "🌍", "Nursing Research & Statistics": "📊",
+  "Midwifery/OBG Nursing II": "🤱", "Internship": "🏅"
+};
+
+const CI = { Papers: "📄", Videos: "🎬", Books: "📚", Notes: "📝" };
+
+let course = "MBBS";
+let year = Object.keys(COURSES[course].years)[0];
+let subj = COURSES[course].years[year].subs[0];
+let cat = "All";
+let q = "";
+
+const $ = id => document.getElementById(id);
+
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in props || {}) {
+    if (k === "class") e.className = props[k];
+    else if (k === "style" && typeof props[k] === "string") e.style.cssText = props[k];
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), props[k]);
+    else e.setAttribute(k, props[k]);
+  }
+  kids.flat().forEach(c => { if (c !== null && c !== undefined && c !== "") e.append(c); });
+  return e;
+}
+
+const countSubj = (c, y, s) => MATERIALS.filter(m => m.course === c && m.year === y && m.subject === s).length;
+const countCourse = (c) => MATERIALS.filter(m => m.course === c).length;
+const courseSubjTotal = (c) => Object.values(COURSES[c].years).reduce((acc, d) => acc + d.subs.length, 0);
+
+// Update header stats pill
+const allCoursesCount = Object.keys(COURSES).length;
+const allSubjectsCount = Object.keys(COURSES).reduce((acc, c) => acc + courseSubjTotal(c), 0);
+$("statsText").textContent = `${allCoursesCount} courses · ${allSubjectsCount} subjects · ${MATERIALS.length} items`;
+
+/* ============================================================
+   THEME TOGGLE (WITH LOCALSTORAGE)
+   ============================================================ */
+function setTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("mededu-theme", theme);
+  const icon = $("themeIcon");
+  if (theme === "dark") {
+    icon.innerHTML = `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`;
+  } else {
+    icon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+  }
+}
+
+const savedTheme = localStorage.getItem("mededu-theme")
+  || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+setTheme(savedTheme);
+
+$("themeToggle").addEventListener("click", () => {
+  const current = document.documentElement.getAttribute("data-theme");
+  setTheme(current === "dark" ? "light" : "dark");
+});
+
+/* ============================================================
+   RENDER UI (4-STEP FLOW)
+   ============================================================ */
+function render() {
+  const activeCourse = COURSES[course];
+  const yearsObj = activeCourse.years;
+
+  // 1. Course cards
+  $("courses").replaceChildren(...Object.entries(COURSES).map(([cKey, cData], idx) => {
+    const totalSubs = courseSubjTotal(cKey);
+    const totalItems = countCourse(cKey);
+    const totalYears = Object.keys(cData.years).length;
+    return h("button", {
+      class: "course-card" + (cKey === course ? " on" : ""),
+      "data-course": cKey,
+      style: `--i:${idx}`,
+      onclick: () => {
+        course = cKey;
+        year = Object.keys(COURSES[course].years)[0];
+        subj = COURSES[course].years[year].subs[0];
+        cat = "All";
+        render();
+      }
+    },
+      h("div", { class: "c-top" },
+        h("span", { class: "c-icon" }, cData.icon),
+        h("span", { class: "c-pill" }, cData.pill)
+      ),
+      h("h3", {}, cData.title),
+      h("p", {}, cData.desc),
+      h("div", { class: "c-stats" }, `${totalYears} ${cData.unitPlural || "years"} · ${totalSubs} subjects · ${totalItems} items`)
+    );
+  }));
+
+  // 2. Year / Semester cards
+  $("s2").textContent = `${activeCourse.title} — select your ${activeCourse.unit || "year"}`;
+  $("years").replaceChildren(...Object.entries(yearsObj).map(([y, d], idx) => {
+    const total = d.subs.reduce((n, s) => n + countSubj(course, y, s), 0);
+    return h("button", {
+      class: "pick" + (y === year ? " on" : ""),
+      "data-n": d.n,
+      style: `--i:${idx}`,
+      onclick: () => { year = y; subj = d.subs[0]; cat = "All"; render(); }
+    },
+      h("div", { class: "top" },
+        d.tag ? h("span", { class: "pl" }, d.tag) : "",
+        h("span", { class: "ct" }, `${d.subs.length} subjects · ${total} items`)
+      ),
+      h("h3", {}, d.title),
+      h("p", {}, d.desc)
+    );
+  }));
+
+  // 3. Subject cards
+  $("s3").textContent = `${yearsObj[year].title} — select subject`;
+  $("subjects").replaceChildren(...yearsObj[year].subs.map((s, idx) => {
+    const n = countSubj(course, year, s);
+    return h("button", {
+      class: "subj" + (s === subj ? " on" : ""),
+      style: `--i:${idx}`,
+      onclick: () => { subj = s; cat = "All"; render(); }
+    },
+      h("span", { class: "ic" }, SI[s] || "📘"),
+      h("span", { class: "n" },
+        h("b", {}, s),
+        h("small", {}, n ? `${n} ${n === 1 ? "item" : "items"}` : "Jald aayega")
+      ),
+      h("span", { class: "badge " + (n ? "ready" : "soon") }, n ? "Ready" : "Soon")
+    );
+  }));
+
+  // 4. Category chips & material list
+  $("s4").textContent = `${subj} — study material`;
+  $("cats").replaceChildren(...["All", "Papers", "Videos", "Books", "Notes"].map(c =>
+    h("button", {
+      class: "chip" + (c === cat ? " on" : ""),
+      role: "tab",
+      "aria-selected": String(c === cat),
+      onclick: () => { cat = c; render(); }
+    }, (CI[c] ? CI[c] + " " : "✨ ") + c)
+  ));
+
+  // Filter materials
+  const search = q.trim().toLowerCase();
+  const items = MATERIALS.filter(m =>
+    m.course === course &&
+    m.year === year &&
+    m.subject === subj &&
+    (cat === "All" || m.category === cat) &&
+    (!search || String(m.title || "").toLowerCase().includes(search))
+  );
+
+  // Update search result badge & clear button
+  $("resCount").textContent = `${items.length} ${items.length === 1 ? "item" : "items"}`;
+  $("clearSearch").classList.toggle("show", q.length > 0);
+
+  // Render material cards or empty state
+  $("list").replaceChildren(...(items.length ? items.map((m, idx) => {
+    const ok = String(m.url || "").startsWith("https://");
+    return h("div", { class: "mat", "data-cat": m.category || "Notes", style: `--i:${idx}` },
+      h("div", { class: "top" },
+        h("span", { class: "cat" }, (CI[m.category] || "📄") + " " + m.category),
+        h("span", { class: "free-pill" }, "FREE")
+      ),
+      h("b", {}, m.title || "Untitled"),
+      h("small", {}, `${activeCourse.title} · ${yearsObj[year].title} · ${subj}`),
+      ok ? h("a", {
+        class: "open",
+        href: m.url,
+        target: "_blank",
+        rel: "noopener noreferrer"
+      }, "Open Material ", h("span", { class: "arrow" }, "↗")) : ""
+    );
+  }) : [
+    h("div", { class: "empty" },
+      h("div", { class: "empty-icon" }, "📭"),
+      h("b", {}, "Abhi yahan kuch nahi hai."),
+      h("p", {}, "Jald hi aayega. Tab tak dusra subject ya category try karein!")
+    )
+  ]));
+}
+
+// Search events
+$("q").addEventListener("input", e => {
+  q = e.target.value;
+  render();
+});
+$("clearSearch").addEventListener("click", () => {
+  q = "";
+  $("q").value = "";
+  $("q").focus();
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
+```
