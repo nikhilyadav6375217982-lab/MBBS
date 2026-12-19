@@ -25,7 +25,7 @@ window.MATERIALS = [
   { year:"First Year", subject:"Physiology", category:"Notes",
     title:"Physiology - 10 Practice MCQs with Answers", url:"https://mededustudyhub.in/notes-physiology.html#mcqs" },
    { year:"Third Year Part 2", subject:"Medicine", category:"Papers",
-  title:"Medicine 2019 Batch paper -1", url:"https://mededustudyhub.in/medicine-1.pdf" },
+  title:"Medicine 2019 Batch paper -1", url:"https://mededustudyhub.in/Medicine-1.pdf" },
   { year:"First Year", subject:"Biochemistry", category:"Notes",
     title:"Biochemistry - High-Yield Revision Notes", url:"https://mededustudyhub.in/notes-biochemistry.html" },
   { year:"First Year", subject:"Biochemistry", category:"Notes",
