@@ -1,0 +1,3 @@
+details.q{margin:14px 0}.q p{margin:0 0 8px;font-weight:600}.opts button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--line-strong);background:var(--card);color:var(--text);font:inherit;cursor:pointer}
+.opts button:hover,.opts button:focus-visible{border-color:var(--accent)}.opts button.ok{border-color:#22c55e;background:rgba(34,197,94,.16)}.opts button.no{border-color:#ef4444;background:rgba(239,68,68,.16)}
+.exp{display:none;margin:6px 0 0;font-size:.92rem;color:var(--muted)}.exp.show{display:block}ul{padding-left:20px}li{margin:6px 0}.toc a{margin-right:14px}
