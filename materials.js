@@ -56,6 +56,10 @@ window.MATERIALS = [
    title:"OBG 2021 batch paper-1", url:"https://mededustudyhub.in/papers/Obg-2021-1.pdf" },
   { year:"Third Year Part 2", subject:"OBG", category:"Papers",
     title:"OBG 2021 batch paper-2", url:"https://mededustudyhub.in/papers/Obg-2021-2.pdf" },
+  { year:"Third Year Part 2", subject:"Pediatrics", category:"Papers",
+   title:"Pediatrics 2019 batch ", url:"https://mededustudyhub.in/papers/Pediatrics-2019.pdf" },
+  { year:"Third Year Part 2", subject:"Pediatrics", category:"Papers",
+   title:"Pediatrics 2021 batch", url:"https://mededustudyhub.in/papers/Pedia-2021.pdf" },
 
   /* ---- Neurology topic-wise clinical MCQs ---- */
   { year:"Third Year Part 2", subject:"Medicine", category:"Papers", type:"MCQ", specialty:"Neurology", n:20,
