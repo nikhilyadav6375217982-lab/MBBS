@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /quiz-data/
 
 Sitemap: https://mededustudyhub.in/sitemap.xml
