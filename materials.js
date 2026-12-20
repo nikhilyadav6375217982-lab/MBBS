@@ -68,4 +68,15 @@ window.MATERIALS = [
     title:"Language v/s Speech", url:"https://mededustudyhub.in/quiz.html?t=neuro_101_language_vs_speech" },
   { year:"Third Year Part 2", subject:"Medicine", category:"Papers", type:"MCQ", specialty:"Neurology", n:20,
     title:"Memory", url:"https://mededustudyhub.in/quiz.html?t=neuro_102_memory" },
+  { year:"Third Year Part 2", subject:"Medicine", category:"Papers", type:"MCQ", specialty:"Neurology", n:20,
+    title:"Seizure semiology", url:"https://mededustudyhub.in/quiz.html?t=neuro_107_seizure_semiology" },
+  { year:"Third Year Part 2", subject:"Medicine", category:"Papers", type:"MCQ", specialty:"Neurology", n:20,
+    title:"Dementia", url:"https://mededustudyhub.in/quiz.html?t=neuro_103_dementia_part_1" },
+  { year:"Third Year Part 2", subject:"Medicine", category:"Papers", type:"MCQ", specialty:"Neurology", n:20,
+    title:"Generalised tonic clonic seizure", url:"https://mededustudyhub.in/quiz.html?t=neuro_108_generalised_tonic_clonic_seizure" },
+  { year:"Third Year Part 2", subject:"Medicine", category:"Papers", type:"MCQ", specialty:"Neurology", n:20,
+    title:"Cns infection", url:"https://mededustudyhub.in/quiz.html?t=neuro_109_cns_infections" },
+  { year:"Third Year Part 2", subject:"Medicine", category:"Papers", type:"MCQ", specialty:"Neurology", n:20,
+    title:"Brainstem stroke", url:"https://mededustudyhub.in/quiz.html?t=neuro_124_brainstem_stroke" },
 ];
+
