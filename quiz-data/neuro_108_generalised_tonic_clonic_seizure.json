@@ -1,0 +1,227 @@
+{
+ "specialty": "Neurology",
+ "subject": "Medicine",
+ "topic": "Generalised Tonic-Clonic Seizure",
+ "questions": [
+  {
+   "question": "A woman of childbearing age has newly diagnosed generalised tonic-clonic seizures. Which drug is preferred?",
+   "options": [
+    "Carbamazepine",
+    "Lamotrigine or levetiracetam",
+    "Sodium valproate",
+    "Phenobarbitone"
+   ],
+   "answer": 1,
+   "explanation": "Valproate carries the highest teratogenic risk."
+  },
+  {
+   "question": "A man with newly diagnosed idiopathic generalised epilepsy needs a broad-spectrum drug. Which is suitable?",
+   "options": [
+    "Carbamazepine",
+    "Vigabatrin",
+    "Sodium valproate",
+    "Phenytoin"
+   ],
+   "answer": 2,
+   "explanation": "Valproate covers tonic-clonic, myoclonic and absence seizures."
+  },
+  {
+   "question": "A patient with juvenile myoclonic epilepsy is given carbamazepine and the jerks increase. Why?",
+   "options": [
+    "Low sodium",
+    "Overdose",
+    "Hypersensitivity",
+    "Carbamazepine can aggravate myoclonic and absence seizures"
+   ],
+   "answer": 3,
+   "explanation": "Sodium channel blockers can worsen generalised epilepsy syndromes."
+  },
+  {
+   "question": "A convulsing patient has no IV access. Which is the best first drug?",
+   "options": [
+    "Oral valproate",
+    "Intramuscular midazolam",
+    "Intramuscular phenobarbitone only",
+    "Oral phenytoin"
+   ],
+   "answer": 1,
+   "explanation": "IM midazolam is as effective as IV lorazepam in the pre-hospital setting."
+  },
+  {
+   "question": "A patient is receiving rapid IV phenytoin and develops hypotension and arrhythmia. Cause?",
+   "options": [
+    "Hyperkalaemia",
+    "Hypoglycaemia",
+    "Allergy",
+    "Propylene glycol diluent and the infusion rate"
+   ],
+   "answer": 3,
+   "explanation": "Fosphenytoin is safer."
+  },
+  {
+   "question": "A patient on phenytoin develops toxicity after a small dose increase. Reason?",
+   "options": [
+    "First-order kinetics",
+    "Poor absorption",
+    "Saturation (zero-order) kinetics",
+    "Low protein binding"
+   ],
+   "answer": 2,
+   "explanation": "At therapeutic levels the metabolism enzymes saturate."
+  },
+  {
+   "question": "Nystagmus, ataxia and diplopia in a patient on antiepileptics suggest toxicity of:",
+   "options": [
+    "Gabapentin",
+    "Phenytoin",
+    "Levetiracetam",
+    "Vigabatrin"
+   ],
+   "answer": 1,
+   "explanation": "Check the serum level."
+  },
+  {
+   "question": "A patient of Southeast Asian ancestry develops Stevens-Johnson syndrome after carbamazepine. Which allele is associated?",
+   "options": [
+    "HLA-DQ2",
+    "HLA-DR3",
+    "HLA-B*1502",
+    "HLA-B27"
+   ],
+   "answer": 2,
+   "explanation": "Genotyping before starting is advised in high-risk groups."
+  },
+  {
+   "question": "A patient on valproate develops vomiting, abdominal pain and raised amylase. Likely complication?",
+   "options": [
+    "Appendicitis",
+    "Pancreatitis",
+    "Gastroenteritis",
+    "Pseudomembranous colitis"
+   ],
+   "answer": 1,
+   "explanation": "Valproate also causes hepatotoxicity, tremor, hair loss and weight gain."
+  },
+  {
+   "question": "A patient on lamotrigine develops a rash after valproate is added. Why?",
+   "options": [
+    "Valproate lowers lamotrigine levels",
+    "Valproate raises lamotrigine levels",
+    "Valproate causes hyponatraemia",
+    "Both drugs are inducers"
+   ],
+   "answer": 1,
+   "explanation": "Lamotrigine must be titrated slowly, and the dose halved with valproate."
+  },
+  {
+   "question": "A woman on carbamazepine becomes pregnant while using combined oral contraceptive pills. Reason for failure?",
+   "options": [
+    "Increased absorption",
+    "Vomiting",
+    "Enzyme induction lowering oestrogen levels",
+    "Enzyme inhibition"
+   ],
+   "answer": 2,
+   "explanation": "Phenytoin and phenobarbitone also induce metabolism."
+  },
+  {
+   "question": "What dose of folic acid is commonly advised before conception in women taking antiepileptic drugs?",
+   "options": [
+    "0.1 mg daily",
+    "400 micrograms once a week",
+    "5 mg daily",
+    "20 mg daily"
+   ],
+   "answer": 2,
+   "explanation": "Higher doses are advised, especially with valproate."
+  },
+  {
+   "question": "A 30-year-old has a single unprovoked GTCS. MRI and EEG are normal. Antiepileptic therapy is generally started after:",
+   "options": [
+    "One year of observation only",
+    "Three seizures",
+    "Any seizure at all",
+    "A second unprovoked seizure, or a high recurrence risk"
+   ],
+   "answer": 3,
+   "explanation": "The decision is individualised."
+  },
+  {
+   "question": "A chronic alcoholic has a GTCS 24 hours after his last drink. Best treatment?",
+   "options": [
+    "Benzodiazepine",
+    "Carbamazepine",
+    "Haloperidol",
+    "Phenytoin loading"
+   ],
+   "answer": 0,
+   "explanation": "Alcohol withdrawal seizures respond to benzodiazepines, not phenytoin."
+  },
+  {
+   "question": "A 34-week pregnant woman with BP 170/110 mm Hg has a convulsion. Treatment of choice?",
+   "options": [
+    "Carbamazepine",
+    "Diazepam as maintenance",
+    "Magnesium sulphate",
+    "Phenytoin"
+   ],
+   "answer": 2,
+   "explanation": "MgSO4 is superior to other anticonvulsants in eclampsia."
+  },
+  {
+   "question": "An unconscious convulsing patient is brought in. What is a quick bedside step?",
+   "options": [
+    "Lumbar puncture",
+    "Check capillary blood glucose",
+    "Start thiamine only",
+    "Order MRI"
+   ],
+   "answer": 1,
+   "explanation": "Hypoglycaemia is a rapidly reversible cause."
+  },
+  {
+   "question": "Which feature favours a generalised convulsion over convulsive syncope?",
+   "options": [
+    "Pallor before the event",
+    "Brief jerks lasting seconds",
+    "Lateral tongue bite and prolonged post-ictal confusion",
+    "Rapid recovery"
+   ],
+   "answer": 2,
+   "explanation": "Syncope recovers quickly."
+  },
+  {
+   "question": "A newborn with seizures unresponsive to usual antiepileptics improves after an IV vitamin. Which vitamin?",
+   "options": [
+    "Vitamin K",
+    "Vitamin C",
+    "Pyridoxine",
+    "Thiamine"
+   ],
+   "answer": 2,
+   "explanation": "Pyridoxine-dependent epilepsy is a rare metabolic cause."
+  },
+  {
+   "question": "A patient on antituberculosis therapy has an isoniazid overdose with refractory seizures. Antidote?",
+   "options": [
+    "Pyridoxine",
+    "Naloxone",
+    "Atropine",
+    "Flumazenil"
+   ],
+   "answer": 0,
+   "explanation": "Isoniazid depletes pyridoxine and GABA synthesis."
+  },
+  {
+   "question": "A child on levetiracetam becomes irritable and aggressive. This is:",
+   "options": [
+    "A known behavioural adverse effect",
+    "Meningitis",
+    "Hypoglycaemia",
+    "Absence status"
+   ],
+   "answer": 0,
+   "explanation": "Pyridoxine may help, or the dose can be reduced."
+  }
+ ]
+}

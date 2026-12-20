@@ -1,0 +1,227 @@
+{
+ "specialty": "Neurology",
+ "subject": "Medicine",
+ "topic": "CNS Infections",
+ "questions": [
+  {
+   "question": "A 22-year-old has fever, headache, neck stiffness and a petechial rash. Immediate management?",
+   "options": [
+    "CT head first, then antibiotics hours later",
+    "Observation",
+    "Oral amoxicillin",
+    "IV ceftriaxone without delay"
+   ],
+   "answer": 3,
+   "explanation": "Delay increases mortality. Do not wait for lumbar puncture."
+  },
+  {
+   "question": "Which additional antibiotic is added for bacterial meningitis in elderly or immunocompromised patients?",
+   "options": [
+    "Ampicillin for Listeria",
+    "Azithromycin",
+    "Metronidazole",
+    "Doxycycline"
+   ],
+   "answer": 0,
+   "explanation": "Cephalosporins do not cover Listeria."
+  },
+  {
+   "question": "CSF with neutrophils, high protein and low glucose indicates:",
+   "options": [
+    "Viral meningitis",
+    "Bacterial meningitis",
+    "Multiple sclerosis",
+    "Normal CSF"
+   ],
+   "answer": 1,
+   "explanation": "Viral meningitis has lymphocytes with normal glucose."
+  },
+  {
+   "question": "An HIV patient with CD4 of 40 has headache and confusion. CSF India ink is positive. Treatment?",
+   "options": [
+    "Ceftriaxone",
+    "Albendazole",
+    "Amphotericin B with flucytosine",
+    "Acyclovir"
+   ],
+   "answer": 2,
+   "explanation": "This is cryptococcal meningitis."
+  },
+  {
+   "question": "A patient has subacute headache, cranial nerve palsy and basal exudates. CSF has lymphocytes, very high protein and low glucose. Treatment?",
+   "options": [
+    "Antituberculosis drugs with corticosteroids",
+    "Amphotericin",
+    "Acyclovir",
+    "Ceftriaxone alone"
+   ],
+   "answer": 0,
+   "explanation": "Tuberculous meningitis."
+  },
+  {
+   "question": "Which cranial nerve is most commonly affected in tuberculous meningitis?",
+   "options": [
+    "Hypoglossal (XII)",
+    "Trochlear (IV)",
+    "Abducens (VI)",
+    "Olfactory (I)"
+   ],
+   "answer": 2,
+   "explanation": "The long course of the sixth nerve makes it vulnerable."
+  },
+  {
+   "question": "A man has fever, confusion and temporal lobe seizures. MRI shows temporal lobe hyperintensity. Drug of choice?",
+   "options": [
+    "IV ceftriaxone",
+    "IV acyclovir",
+    "Amphotericin B",
+    "Oral valacyclovir only"
+   ],
+   "answer": 1,
+   "explanation": "Start before the CSF PCR result is back."
+  },
+  {
+   "question": "A child in an endemic area has fever, altered sensorium and bilateral thalamic lesions on MRI. Likely cause?",
+   "options": [
+    "Japanese encephalitis",
+    "Toxoplasmosis",
+    "Neurocysticercosis",
+    "Tuberculous meningitis"
+   ],
+   "answer": 0,
+   "explanation": "Treatment is supportive."
+  },
+  {
+   "question": "A man with chronic otitis media has fever, headache and a ring-enhancing frontal-temporal lesion. Lumbar puncture is avoided because of:",
+   "options": [
+    "Risk of herniation",
+    "Risk of infection",
+    "Risk of hypoglycaemia",
+    "Spinal block"
+   ],
+   "answer": 0,
+   "explanation": "Treatment is antibiotics and drainage."
+  },
+  {
+   "question": "A young man has a first seizure and a CT with a small ring-enhancing lesion containing a dot. Treatment?",
+   "options": [
+    "Amphotericin B",
+    "Acyclovir",
+    "Surgery only",
+    "Albendazole with steroids and antiepileptics"
+   ],
+   "answer": 3,
+   "explanation": "This is neurocysticercosis, common in India."
+  },
+  {
+   "question": "An AIDS patient with CD4 below 100 has multiple ring-enhancing lesions. Empirical treatment?",
+   "options": [
+    "Acyclovir",
+    "Albendazole",
+    "Rifampicin alone",
+    "Pyrimethamine and sulfadiazine"
+   ],
+   "answer": 3,
+   "explanation": "This is cerebral toxoplasmosis."
+  },
+  {
+   "question": "A patient with AIDS has progressive weakness and non-enhancing white matter lesions. Cause?",
+   "options": [
+    "Cryptococcus",
+    "JC virus (PML)",
+    "CMV",
+    "HSV-1"
+   ],
+   "answer": 1,
+   "explanation": "Immune reconstitution is the main strategy."
+  },
+  {
+   "question": "A man bitten by a dog 6 weeks earlier has hydrophobia and agitation. What inclusions are seen in neurons?",
+   "options": [
+    "Negri bodies",
+    "Hirano bodies",
+    "Pick bodies",
+    "Lewy bodies"
+   ],
+   "answer": 0,
+   "explanation": "Rabies is virtually always fatal once symptoms appear."
+  },
+  {
+   "question": "A 60-year-old has rapidly progressive dementia, myoclonus and periodic sharp wave complexes on EEG. Diagnosis?",
+   "options": [
+    "Normal pressure hydrocephalus",
+    "Alzheimer's disease",
+    "Creutzfeldt-Jakob disease",
+    "Vascular dementia"
+   ],
+   "answer": 2,
+   "explanation": "It is a prion disease."
+  },
+  {
+   "question": "A patient returning from an endemic area has fever and coma with parasitaemia. Drug of choice?",
+   "options": [
+    "Doxycycline alone",
+    "IV artesunate",
+    "Chloroquine only",
+    "Ceftriaxone"
+   ],
+   "answer": 1,
+   "explanation": "This is cerebral malaria."
+  },
+  {
+   "question": "A patient with unequal irregular pupils that accommodate but do not react to light and a positive CSF VDRL has:",
+   "options": [
+    "Migraine",
+    "Neurosyphilis",
+    "Diabetic neuropathy",
+    "Horner's syndrome"
+   ],
+   "answer": 1,
+   "explanation": "Treat with IV crystalline penicillin."
+  },
+  {
+   "question": "A child who had measles at age 2 now has myoclonic jerks and cognitive decline. Diagnosis?",
+   "options": [
+    "Rett syndrome",
+    "West syndrome",
+    "Subacute sclerosing panencephalitis",
+    "Lennox-Gastaut syndrome"
+   ],
+   "answer": 2,
+   "explanation": "CSF shows high measles antibody."
+  },
+  {
+   "question": "Which organism most commonly causes neonatal bacterial meningitis?",
+   "options": [
+    "Haemophilus influenzae",
+    "Neisseria meningitidis",
+    "Group B Streptococcus",
+    "Streptococcus pneumoniae"
+   ],
+   "answer": 2,
+   "explanation": "E. coli and Listeria are also important."
+  },
+  {
+   "question": "Why is dexamethasone given in adult bacterial meningitis?",
+   "options": [
+    "To reduce hearing loss and neurological sequelae",
+    "To lower fever only",
+    "To kill bacteria",
+    "To prevent seizures"
+   ],
+   "answer": 0,
+   "explanation": "Give it before or with the first antibiotic dose."
+  },
+  {
+   "question": "Which condition requires CT head before lumbar puncture?",
+   "options": [
+    "Papilloedema or a focal neurological deficit",
+    "Fever alone",
+    "Neck stiffness alone",
+    "Headache alone"
+   ],
+   "answer": 0,
+   "explanation": "The aim is to exclude a mass lesion that could cause herniation."
+  }
+ ]
+}

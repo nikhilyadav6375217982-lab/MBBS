@@ -1,0 +1,227 @@
+{
+ "specialty": "Neurology",
+ "subject": "Medicine",
+ "topic": "Brainstem Stroke",
+ "questions": [
+  {
+   "question": "A patient has right tongue deviation, left hemiparesis sparing the face, and loss of left vibration and position sense. Syndrome?",
+   "options": [
+    "Lateral medullary syndrome",
+    "Weber syndrome",
+    "Medial medullary syndrome (anterior spinal artery)",
+    "Millard-Gubler syndrome"
+   ],
+   "answer": 2,
+   "explanation": "Pyramid, medial lemniscus and CN XII are involved."
+  },
+  {
+   "question": "A patient has vertigo, dysphagia, hoarseness, left Horner's syndrome, left facial pain and temperature loss, and right body pain loss. Diagnosis?",
+   "options": [
+    "Medial medullary syndrome",
+    "Locked-in syndrome",
+    "Lateral medullary (Wallenberg) syndrome",
+    "Weber syndrome"
+   ],
+   "answer": 2,
+   "explanation": "The crossed sensory loss is characteristic."
+  },
+  {
+   "question": "The artery most commonly occluded in lateral medullary syndrome is:",
+   "options": [
+    "Basilar artery",
+    "Posterior cerebral artery",
+    "Vertebral artery",
+    "Anterior spinal artery"
+   ],
+   "answer": 2,
+   "explanation": "PICA occlusion is the classical teaching, but the vertebral artery is more often involved."
+  },
+  {
+   "question": "Ipsilateral facial palsy with contralateral hemiplegia suggests a lesion in the:",
+   "options": [
+    "Medial medulla",
+    "Ventral pons (Millard-Gubler syndrome)",
+    "Thalamus",
+    "Dorsal midbrain"
+   ],
+   "answer": 1,
+   "explanation": "The facial nerve fibres and corticospinal tract are involved."
+  },
+  {
+   "question": "Ipsilateral facial palsy, ipsilateral horizontal gaze palsy and contralateral hemiparesis form:",
+   "options": [
+    "Foville syndrome",
+    "Weber syndrome",
+    "Benedikt syndrome",
+    "Parinaud syndrome"
+   ],
+   "answer": 0,
+   "explanation": "Dorsal pontine involvement affects the PPRF."
+  },
+  {
+   "question": "A patient has quadriplegia and mutism but is awake. Communication is by blinking and vertical eye movements. Diagnosis?",
+   "options": [
+    "Locked-in syndrome (ventral pontine infarct)",
+    "Brain death",
+    "Persistent vegetative state",
+    "Coma"
+   ],
+   "answer": 0,
+   "explanation": "Basilar artery occlusion is the usual cause."
+  },
+  {
+   "question": "Right oculomotor palsy with left hemiplegia is:",
+   "options": [
+    "Wallenberg syndrome",
+    "Weber syndrome",
+    "Foville syndrome",
+    "Millard-Gubler syndrome"
+   ],
+   "answer": 1,
+   "explanation": "The cerebral peduncle and CN III fascicle are involved."
+  },
+  {
+   "question": "Oculomotor palsy with contralateral tremor and ataxia suggests:",
+   "options": [
+    "Benedikt syndrome (red nucleus)",
+    "Parinaud syndrome",
+    "Weber syndrome",
+    "Locked-in syndrome"
+   ],
+   "answer": 0,
+   "explanation": "The red nucleus is involved."
+  },
+  {
+   "question": "A patient with a pineal tumour has loss of upgaze, light-near dissociation and convergence-retraction nystagmus. Syndrome?",
+   "options": [
+    "Foville syndrome",
+    "Horner's syndrome",
+    "Weber syndrome",
+    "Parinaud syndrome"
+   ],
+   "answer": 3,
+   "explanation": "The dorsal midbrain is compressed."
+  },
+  {
+   "question": "Somnolence, vertical gaze palsy, visual loss and bilateral thalamic infarcts suggest occlusion at the:",
+   "options": [
+    "Vertebral artery origin",
+    "Top of the basilar artery",
+    "Anterior spinal artery",
+    "PICA"
+   ],
+   "answer": 1,
+   "explanation": "Thalamic and midbrain perforators are affected."
+  },
+  {
+   "question": "A patient with vertigo, vomiting and dysarthria deteriorates to quadriparesis and coma. Likely cause?",
+   "options": [
+    "Vestibular neuritis",
+    "Migraine",
+    "Basilar artery occlusion",
+    "Benign positional vertigo"
+   ],
+   "answer": 2,
+   "explanation": "Urgent reperfusion therapy should be considered."
+  },
+  {
+   "question": "Ipsilateral facial weakness, deafness and cerebellar signs suggest occlusion of:",
+   "options": [
+    "Anterior spinal artery",
+    "Anterior inferior cerebellar artery",
+    "Posterior inferior cerebellar artery",
+    "Posterior cerebral artery"
+   ],
+   "answer": 1,
+   "explanation": "The labyrinthine artery usually arises from AICA."
+  },
+  {
+   "question": "What is the first step in managing dysphagia after a brainstem stroke?",
+   "options": [
+    "Antibiotics for everyone",
+    "Immediate PEG tube in all",
+    "Immediate oral feeding",
+    "Bedside swallow screen and nil by mouth until assessed"
+   ],
+   "answer": 3,
+   "explanation": "Aspiration pneumonia is a major risk."
+  },
+  {
+   "question": "An unconscious patient has pinpoint reactive pupils, quadriplegia and high fever. Likely diagnosis?",
+   "options": [
+    "Cerebellar haemorrhage",
+    "Midbrain infarct",
+    "Pontine haemorrhage",
+    "Subdural haematoma"
+   ],
+   "answer": 2,
+   "explanation": "Pontine lesions interrupt sympathetic pathways."
+  },
+  {
+   "question": "A lesion of the left PPRF and left MLF produces:",
+   "options": [
+    "Wallenberg syndrome",
+    "Foville syndrome",
+    "One-and-a-half syndrome",
+    "Weber syndrome"
+   ],
+   "answer": 2,
+   "explanation": "The patient can only abduct the right eye."
+  },
+  {
+   "question": "Ipsilateral tongue deviation with contralateral hemiparesis localises the lesion to the:",
+   "options": [
+    "Thalamus",
+    "Midbrain",
+    "Cerebellum",
+    "Medulla"
+   ],
+   "answer": 3,
+   "explanation": "Cranial nerve XII lies in the medulla."
+  },
+  {
+   "question": "Crossed findings with a cranial nerve palsy on one side and weakness of the opposite limbs indicate a lesion in the:",
+   "options": [
+    "Spinal cord",
+    "Cerebral cortex",
+    "Brainstem",
+    "Cerebellum"
+   ],
+   "answer": 2,
+   "explanation": "The cranial nerve nucleus is ipsilateral, but the tracts are not yet crossed."
+  },
+  {
+   "question": "In acute vestibular syndrome, which HINTS finding suggests a central cause?",
+   "options": [
+    "Normal head impulse test",
+    "Positive head impulse test",
+    "Hearing loss only",
+    "Unidirectional horizontal nystagmus"
+   ],
+   "answer": 0,
+   "explanation": "Direction-changing nystagmus and skew deviation also suggest stroke."
+  },
+  {
+   "question": "Which cranial nerve nuclei lie in the midbrain?",
+   "options": [
+    "XI and XII",
+    "VII and VIII",
+    "IX and X",
+    "III and IV"
+   ],
+   "answer": 3,
+   "explanation": "The trochlear nerve exits dorsally."
+  },
+  {
+   "question": "A sudden onset of vertigo, dysarthria and ataxia in an elderly hypertensive man most likely indicates:",
+   "options": [
+    "Peripheral vertigo",
+    "Posterior circulation stroke",
+    "Panic attack",
+    "Meniere's disease"
+   ],
+   "answer": 1,
+   "explanation": "Brainstem and cerebellar signs need urgent imaging."
+  }
+ ]
+}

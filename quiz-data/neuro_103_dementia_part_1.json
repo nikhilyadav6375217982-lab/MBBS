@@ -1,0 +1,227 @@
+{
+ "specialty": "Neurology",
+ "subject": "Medicine",
+ "topic": "Dementia: Part 1",
+ "questions": [
+  {
+   "question": "A 72-year-old woman has progressive memory loss for 2 years, gets lost in familiar places, and has normal gait. Which pathology is expected?",
+   "options": [
+    "Prion deposits",
+    "Amyloid plaques and neurofibrillary tangles",
+    "Lewy bodies",
+    "Pick bodies"
+   ],
+   "answer": 1,
+   "explanation": "Alzheimer's disease starts in the entorhinal cortex and hippocampus."
+  },
+  {
+   "question": "Why do patients with Down syndrome develop early Alzheimer-type changes?",
+   "options": [
+    "APOE is on chromosome 21",
+    "PSEN1 is on chromosome 21",
+    "The APP gene is on chromosome 21",
+    "Tau gene is on chromosome 21"
+   ],
+   "answer": 2,
+   "explanation": "Triplication of APP increases amyloid."
+  },
+  {
+   "question": "Which drug is used for moderate to severe Alzheimer's disease as an NMDA antagonist?",
+   "options": [
+    "Memantine",
+    "Donepezil",
+    "Rivastigmine",
+    "Galantamine"
+   ],
+   "answer": 0,
+   "explanation": "Donepezil, rivastigmine and galantamine are cholinesterase inhibitors."
+  },
+  {
+   "question": "An MMSE score below which value suggests cognitive impairment?",
+   "options": [
+    "10 out of 30",
+    "24 out of 30",
+    "30 out of 30",
+    "28 out of 30"
+   ],
+   "answer": 1,
+   "explanation": "Education level affects the cut-off."
+  },
+  {
+   "question": "A 68-year-old hypertensive man has stepwise deterioration of cognition with focal neurological signs. Diagnosis?",
+   "options": [
+    "Frontotemporal dementia",
+    "Alzheimer's disease",
+    "Vascular dementia",
+    "Creutzfeldt-Jakob disease"
+   ],
+   "answer": 2,
+   "explanation": "Control vascular risk factors."
+  },
+  {
+   "question": "A 58-year-old has disinhibition, hyperorality, apathy and frontotemporal atrophy. Diagnosis?",
+   "options": [
+    "Frontotemporal dementia",
+    "Vascular dementia",
+    "Dementia with Lewy bodies",
+    "Alzheimer's disease"
+   ],
+   "answer": 0,
+   "explanation": "Pick bodies containing tau may be seen."
+  },
+  {
+   "question": "Which drug should be avoided for hallucinations in dementia with Lewy bodies?",
+   "options": [
+    "Clozapine",
+    "Quetiapine",
+    "Rivastigmine",
+    "Haloperidol"
+   ],
+   "answer": 3,
+   "explanation": "Neuroleptic sensitivity can cause severe reactions."
+  },
+  {
+   "question": "An elderly man has gait apraxia, urinary incontinence and dementia with enlarged ventricles. Treatment?",
+   "options": [
+    "Antipsychotics",
+    "Levodopa",
+    "Donepezil",
+    "Ventriculoperitoneal shunt"
+   ],
+   "answer": 3,
+   "explanation": "This is normal pressure hydrocephalus."
+  },
+  {
+   "question": "Which blood tests are essential in the initial work-up of dementia?",
+   "options": [
+    "Serum lipase",
+    "Only ESR",
+    "Tumour markers",
+    "TSH, vitamin B12, glucose, calcium, and electrolytes"
+   ],
+   "answer": 3,
+   "explanation": "They screen for reversible causes."
+  },
+  {
+   "question": "A chronic alcoholic has confabulation and anterograde amnesia after ataxia and ophthalmoplegia. Treatment?",
+   "options": [
+    "Haloperidol",
+    "IV glucose first",
+    "Donepezil",
+    "IV thiamine before glucose"
+   ],
+   "answer": 3,
+   "explanation": "Wernicke-Korsakoff syndrome damages the mammillary bodies."
+  },
+  {
+   "question": "An elderly person has memory complaints with intact daily function. This is best called:",
+   "options": [
+    "Delirium",
+    "Depression only",
+    "Dementia",
+    "Mild cognitive impairment"
+   ],
+   "answer": 3,
+   "explanation": "It carries an increased risk of dementia."
+  },
+  {
+   "question": "Which structure shows atrophy early in Alzheimer's disease on MRI?",
+   "options": [
+    "Brainstem",
+    "Cerebellum",
+    "Hippocampus and medial temporal lobe",
+    "Occipital lobe"
+   ],
+   "answer": 2,
+   "explanation": "Hippocampal volume loss is a useful marker."
+  },
+  {
+   "question": "A hypertensive older patient has subcortical white matter changes, gait slowing and dementia. Diagnosis?",
+   "options": [
+    "Pick's disease",
+    "Binswanger disease",
+    "Huntington's disease",
+    "Wilson's disease"
+   ],
+   "answer": 1,
+   "explanation": "It is a small vessel dementia."
+  },
+  {
+   "question": "A 40-year-old has migraine with aura, recurrent strokes and dementia, with a family history. Gene?",
+   "options": [
+    "NOTCH3 (CADASIL)",
+    "HTT",
+    "PSEN1",
+    "APP"
+   ],
+   "answer": 0,
+   "explanation": "CADASIL is an inherited small vessel disease."
+  },
+  {
+   "question": "A man in his 40s has chorea, depression and dementia, with a father similarly affected. Genetic defect?",
+   "options": [
+    "Mutation of ATP7B",
+    "CAG repeat expansion in HTT on chromosome 4",
+    "GAA repeat in frataxin",
+    "CGG repeat in FMR1"
+   ],
+   "answer": 1,
+   "explanation": "Huntington's disease is autosomal dominant with anticipation."
+  },
+  {
+   "question": "Which drug is used to treat chorea in Huntington's disease?",
+   "options": [
+    "Sumatriptan",
+    "Pyridostigmine",
+    "Tetrabenazine",
+    "Levodopa"
+   ],
+   "answer": 2,
+   "explanation": "It depletes presynaptic dopamine."
+  },
+  {
+   "question": "Which CSF pattern supports Alzheimer's disease?",
+   "options": [
+    "Oligoclonal bands",
+    "Low tau",
+    "Low amyloid beta 42 with high tau and phospho-tau",
+    "High amyloid beta 42"
+   ],
+   "answer": 2,
+   "explanation": "Biomarkers help in early diagnosis."
+  },
+  {
+   "question": "Which test is a simple bedside screen for executive and visuospatial function?",
+   "options": [
+    "Clock drawing test",
+    "Schirmer test",
+    "Weber test",
+    "Romberg test"
+   ],
+   "answer": 0,
+   "explanation": "Abnormal results suggest frontal or parietal dysfunction."
+  },
+  {
+   "question": "Common adverse effects of donepezil include:",
+   "options": [
+    "Nausea, vomiting and bradycardia",
+    "Hypertension and tachycardia",
+    "Constipation and urinary retention",
+    "Dry mouth and mydriasis"
+   ],
+   "answer": 0,
+   "explanation": "Cholinergic stimulation causes these."
+  },
+  {
+   "question": "The most common cause of dementia in the elderly overall is:",
+   "options": [
+    "Vascular dementia",
+    "Frontotemporal dementia",
+    "Normal pressure hydrocephalus",
+    "Alzheimer's disease"
+   ],
+   "answer": 3,
+   "explanation": "Mixed pathology is common."
+  }
+ ]
+}

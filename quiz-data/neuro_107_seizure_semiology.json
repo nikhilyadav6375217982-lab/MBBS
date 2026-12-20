@@ -1,0 +1,227 @@
+{
+ "specialty": "Neurology",
+ "subject": "Medicine",
+ "topic": "Seizure Semiology",
+ "questions": [
+  {
+   "question": "A 25-year-old man has a brief episode of rising epigastric sensation, déjà vu, lip smacking and unresponsiveness lasting 90 seconds. Most likely seizure type?",
+   "options": [
+    "Absence seizure",
+    "Atonic seizure",
+    "Focal impaired-awareness seizure of temporal lobe origin",
+    "Generalised tonic-clonic seizure"
+   ],
+   "answer": 2,
+   "explanation": "Epigastric aura with automatisms is typical of mesial temporal lobe seizures."
+  },
+  {
+   "question": "The most common pathology underlying mesial temporal lobe epilepsy is:",
+   "options": [
+    "Hippocampal sclerosis",
+    "Neurocysticercosis",
+    "Cortical dysplasia",
+    "Glioma"
+   ],
+   "answer": 0,
+   "explanation": "MRI shows hippocampal atrophy with increased T2/FLAIR signal."
+  },
+  {
+   "question": "A 7-year-old girl has 10-second staring spells many times a day, provoked by hyperventilation, with no postictal confusion. EEG pattern?",
+   "options": [
+    "Hypsarrhythmia",
+    "Periodic sharp wave complexes",
+    "3 Hz generalised spike and wave",
+    "Burst suppression"
+   ],
+   "answer": 2,
+   "explanation": "Typical absence seizures show 3 Hz spike and wave."
+  },
+  {
+   "question": "A 16-year-old has jerks of the arms soon after waking, occasional generalised convulsions and photosensitivity. Diagnosis?",
+   "options": [
+    "Childhood absence epilepsy",
+    "Juvenile myoclonic epilepsy",
+    "Lennox-Gastaut syndrome",
+    "Benign rolandic epilepsy"
+   ],
+   "answer": 1,
+   "explanation": "Valproate works well, but levetiracetam or lamotrigine are preferred in women of childbearing age."
+  },
+  {
+   "question": "A 6-month-old has clusters of flexor spasms, developmental regression and hypsarrhythmia on EEG. Diagnosis?",
+   "options": [
+    "West syndrome (infantile spasms)",
+    "Landau-Kleffner syndrome",
+    "Dravet syndrome",
+    "Febrile seizures"
+   ],
+   "answer": 0,
+   "explanation": "ACTH or vigabatrin is used. Vigabatrin is preferred in tuberous sclerosis."
+  },
+  {
+   "question": "Clonic jerking begins in the thumb and spreads to the hand, arm and face over seconds. This is a:",
+   "options": [
+    "Temporal lobe seizure",
+    "Absence seizure",
+    "Myoclonic seizure",
+    "Jacksonian march from the contralateral precentral gyrus"
+   ],
+   "answer": 3,
+   "explanation": "The spread follows the motor homunculus."
+  },
+  {
+   "question": "After a focal seizure a patient has temporary weakness of the right arm for 2 hours. This is:",
+   "options": [
+    "Periodic paralysis",
+    "Todd's paralysis",
+    "Stroke in evolution",
+    "Conversion disorder"
+   ],
+   "answer": 1,
+   "explanation": "It resolves completely and does not need thrombolysis."
+  },
+  {
+   "question": "A teenager has brief bizarre hypermotor episodes of pedalling and thrashing from sleep, many each night, with preserved awareness. Likely focus?",
+   "options": [
+    "Hippocampus",
+    "Frontal lobe",
+    "Occipital lobe",
+    "Parietal lobe"
+   ],
+   "answer": 1,
+   "explanation": "Nocturnal frontal lobe epilepsy is often mistaken for parasomnias or psychogenic events."
+  },
+  {
+   "question": "A patient sees coloured flashing lights before a seizure. Focus is most likely in the:",
+   "options": [
+    "Insula",
+    "Cerebellum",
+    "Occipital lobe",
+    "Frontal lobe"
+   ],
+   "answer": 2,
+   "explanation": "Elementary visual hallucinations arise from the occipital cortex."
+  },
+  {
+   "question": "A patient has episodes of unpleasant burning smell followed by lip smacking. This is called:",
+   "options": [
+    "Reflex seizures",
+    "Uncinate fits",
+    "Gelastic seizures",
+    "Jacksonian march"
+   ],
+   "answer": 1,
+   "explanation": "The uncus of the medial temporal lobe is involved."
+  },
+  {
+   "question": "A child has multiple seizure types, intellectual disability and EEG showing slow spike-wave at 1.5 to 2.5 Hz. Diagnosis?",
+   "options": [
+    "Lennox-Gastaut syndrome",
+    "Juvenile myoclonic epilepsy",
+    "Rolandic epilepsy",
+    "Childhood absence epilepsy"
+   ],
+   "answer": 0,
+   "explanation": "It is a severe, treatment-resistant epileptic encephalopathy."
+  },
+  {
+   "question": "An 18-month-old has a 3-minute generalised convulsion with fever 39 degrees Celsius, first episode, full recovery. Appropriate management?",
+   "options": [
+    "Treat the fever source and reassure; no daily antiepileptic needed",
+    "Start long-term valproate",
+    "Do an urgent craniotomy",
+    "Start phenytoin"
+   ],
+   "answer": 0,
+   "explanation": "Simple febrile seizures have an excellent prognosis."
+  },
+  {
+   "question": "Which feature favours a psychogenic non-epileptic seizure over an epileptic seizure?",
+   "options": [
+    "Post-ictal confusion",
+    "Raised serum prolactin after the event",
+    "Lateral tongue bite",
+    "Eyes tightly closed with resistance to opening"
+   ],
+   "answer": 3,
+   "explanation": "Epileptic seizures usually have open eyes."
+  },
+  {
+   "question": "A raised serum prolactin 10 to 20 minutes after an event suggests:",
+   "options": [
+    "Generalised tonic-clonic or focal impaired-awareness seizure",
+    "Psychogenic seizure",
+    "Absence seizure",
+    "Syncope"
+   ],
+   "answer": 0,
+   "explanation": "It is supportive, not diagnostic."
+  },
+  {
+   "question": "A child has episodes of uncontrollable laughing without mirth and early puberty. Underlying lesion?",
+   "options": [
+    "Cerebellar astrocytoma",
+    "Craniopharyngioma",
+    "Hypothalamic hamartoma",
+    "Pineal tumour"
+   ],
+   "answer": 2,
+   "explanation": "Gelastic seizures arise from the hypothalamus."
+  },
+  {
+   "question": "At seizure onset the patient's head and eyes turn to the right. The seizure focus is most likely in the:",
+   "options": [
+    "Right frontal eye field",
+    "Left frontal eye field",
+    "Right cerebellum",
+    "Left occipital lobe only"
+   ],
+   "answer": 1,
+   "explanation": "Versive seizures turn away from the focus."
+  },
+  {
+   "question": "A 5-year-old who was speaking normally loses language skills and has sleep-activated epileptiform EEG. Diagnosis?",
+   "options": [
+    "Autism",
+    "Lennox-Gastaut syndrome",
+    "Juvenile absence epilepsy",
+    "Landau-Kleffner syndrome"
+   ],
+   "answer": 3,
+   "explanation": "It is acquired epileptic aphasia."
+  },
+  {
+   "question": "An 8-year-old has nocturnal facial twitching, salivation and speech arrest, with centrotemporal spikes on EEG. Diagnosis?",
+   "options": [
+    "Dravet syndrome",
+    "West syndrome",
+    "Benign childhood epilepsy with centrotemporal spikes",
+    "Temporal lobe epilepsy"
+   ],
+   "answer": 2,
+   "explanation": "It usually remits by adolescence."
+  },
+  {
+   "question": "A child with progressive hemiparesis has continuous focal jerking of one hand for days and hemispheric atrophy on MRI. Diagnosis?",
+   "options": [
+    "Rasmussen encephalitis",
+    "Tuberous sclerosis",
+    "Moyamoya disease",
+    "Sturge-Weber syndrome"
+   ],
+   "answer": 0,
+   "explanation": "Epilepsia partialis continua is typical."
+  },
+  {
+   "question": "Status epilepticus is defined practically as seizure activity lasting at least:",
+   "options": [
+    "60 minutes",
+    "15 minutes",
+    "1 minute",
+    "5 minutes"
+   ],
+   "answer": 3,
+   "explanation": "Treatment should begin without waiting for 30 minutes."
+  }
+ ]
+}
