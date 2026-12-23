@@ -14,9 +14,12 @@
    body      : optional. Nayi paragraph ke liye \n\n likhein.
    source    : optional. Official website ka link. sourceName uska naam.
    Har block ke aakhir me comma (,) zaroor lagayein.
+   (AUTO-NEWS-START/END ke beech wala hissa roz apne aap update hota hai. Apni khabrein uske NEECHE jodein.)
    Khabar copy-paste na karein, apne shabdon me likhein aur source ka link dein.
    ============================================================ */
 window.NEWS = [
+  /* AUTO-NEWS-START (is hisse ko script roz khud badalti hai; haath se mat badlein) */
+  /* AUTO-NEWS-END */
   { date:"2026-12-20", category:"Exams",
     title:"NEET PG 2027: schedule not yet announced",
     summary:"NBEMS had not published the NEET PG 2027 notification or exam date in the updates we checked. Keep watching the official site.",
